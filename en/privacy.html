@@ -23,7 +23,7 @@
 </div></header>
 <main>
 <h1>Privacy Policy</h1>
-<p class="updated">Effective 1 October 2026 · updated 1 November 2026 · version 2026-10</p>
+<p class="updated">Effective 1 October 2026 · updated 10 December 2026 · version 2026-10</p>
 
 <div class="box">
 <p><strong>In short.</strong> We only collect what the app needs to work: your account, what you watch and what you share with friends. We don't sell your data, we don't show ads and we don't build advertising profiles. For personalized recommendations the app builds a profile of your taste, which you can turn off at any time (<a href="#recommendations">details</a>). You can export your data or delete your account at any time from the app.</p>
@@ -31,13 +31,14 @@
 
 <h2>1. Who is responsible for your data</h2>
 <p>Andrea Caselli, Italy (data controller). Contact for any privacy request: <a href="mailto:support@showmates.app">support@showmates.app</a>.</p>
-<p>This policy covers the Showmates app for Android and the showmates.app website.</p>
+<p>This policy covers the Showmates app for Android and iPhone and the showmates.app website.</p>
 
 <h2>2. What we collect</h2>
 <h3>Account</h3>
 <ul>
   <li>Email address and password. The password is handled by the sign-in service (Supabase Auth) and stored only in hashed form: we never see it.</li>
-  <li>If you sign in with Google: your Google email address, name and profile picture.</li>
+  <li>If you sign in with Google (on Android): your Google email address, name and profile picture.</li>
+  <li>If you sign in with Apple (on iPhone): your Apple account identifier and the email address Apple passes to us, which can be a relay address if you choose to hide yours. We don't receive your name.</li>
   <li>Username, app language, public or private profile choice, date and version of the accepted terms.</li>
   <li>Your date of birth, which we ask for when you sign up only to check that you're at least 16: we check it and don't keep it. We only keep the fact that your age was verified, and when.</li>
 </ul>
@@ -64,9 +65,9 @@
 <p>The streaming services you subscribe to (Netflix, Prime Video…) are saved only on your phone, not in your account: we send them to our servers only while computing your recommendations, to prefer titles you can watch. We don't store the list; the computed recommendations only keep the "On Netflix" note next to titles you can watch. The list is cleared when you sign out or change phone.</p>
 <h3>Device data</h3>
 <ul>
-  <li>A push notification identifier (Firebase Cloud Messaging), if you allow notifications.</li>
+  <li>On Android, a push notification identifier (Firebase Cloud Messaging), if you allow notifications. On iPhone, notifications are prepared by the phone itself and we don't collect push identifiers.</li>
   <li>Your phone's time zone, to count days, stats and the daily challenge in your local time. It isn't visible to other users.</li>
-  <li>Crash reports (Firebase Crashlytics) when the app closes because of an error or runs into one it can handle: phone model, Android and app version, technical details of the error and an installation identifier. They don't contain your name or email. You can turn them off in Profile → Settings → "Send error reports".</li>
+  <li>On Android only, crash reports (Firebase Crashlytics) when the app closes because of an error or runs into one it can handle: phone model, Android and app version, technical details of the error and an installation identifier. They don't contain your name or email. You can turn them off in Profile → Settings → "Send error reports".</li>
   <li>The country used for streaming services, taken from your phone's settings.</li>
   <li>Technical server logs (for example IP address and time of requests), kept by our providers for security.</li>
 </ul>
@@ -90,7 +91,7 @@
 <tr><th>Purpose</th><th>Legal basis</th></tr>
 <tr><td>Creating and managing your account, running the app and its social and game features</td><td>Performance of the contract (the Terms of Use)</td></tr>
 <tr><td>Service emails: verification and password recovery codes</td><td>Performance of the contract</td></tr>
-<tr><td>Push notifications</td><td>Your consent, given through the Android permission and revocable at any time</td></tr>
+<tr><td>Push notifications</td><td>Your consent, given through your phone's permission (Android or iPhone) and revocable at any time</td></tr>
 <tr><td>Security, abuse prevention (including the anti-bot check at sign-up, if active), usage limits, handling reports</td><td>Legitimate interest in protecting users and the service; legal obligations</td></tr>
 <tr><td>Crash reports to fix bugs</td><td>Legitimate interest; they're on by default and you can object by turning them off in Profile → Settings → "Send error reports"</td></tr>
 <tr><td>Personalized recommendations (taste profile, see below)</td><td>Legitimate interest in suggesting what to watch; you can object at any time in Profile → Settings → "Personalized recommendations"</td></tr>
@@ -115,8 +116,9 @@
 <div class="table-wrap"><table>
 <tr><th>Provider</th><th>What for</th><th>Where</th></tr>
 <tr><td>Supabase</td><td>Database, sign-in, files (profile photos), server functions</td><td>European Union (Frankfurt)</td></tr>
-<tr><td>Google Firebase</td><td>Push notifications and crash reports</td><td>EU and USA</td></tr>
+<tr><td>Google Firebase</td><td>Push notifications and crash reports (Android only)</td><td>EU and USA</td></tr>
 <tr><td>Google</td><td>Sign in with Google, if you use it</td><td>EU and USA</td></tr>
+<tr><td>Apple</td><td>Sign in with Apple, if you use it</td><td>USA</td></tr>
 <tr><td>Resend</td><td>Sending the emails with codes</td><td>USA</td></tr>
 <tr><td>Groq</td><td>Artificial intelligence (no personal data)</td><td>USA</td></tr>
 <tr><td>The Movie Database (TMDB)</td><td>Show and movie data and images. Your phone downloads images directly from TMDB, which therefore sees your IP address</td><td>USA</td></tr>
@@ -148,7 +150,7 @@
 <p>For anything else write to <a href="mailto:support@showmates.app">support@showmates.app</a>: we reply within 30 days. You also have the right to lodge a complaint with a data protection authority, in Italy the Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it">garanteprivacy.it</a>).</p>
 
 <h2>9. Minimum age</h2>
-<p>Showmates is meant for people aged 16 and over. If you sign up with email, we ask for your date of birth when you sign up: if it shows you're younger, the account isn't created. If you sign in with Google, we ask right after you sign in: if it shows you're younger, you can't use the app, and the account is deleted within 7 days, like any account that doesn't finish signing up (age and terms) within 7 days. The date is never kept, in any case. If we find out that an account belongs to someone younger, we delete it.</p>
+<p>Showmates is meant for people aged 16 and over. If you sign up with email, we ask for your date of birth when you sign up: if it shows you're younger, the account isn't created. If you sign in with Google or Apple, we ask right after you sign in: if it shows you're younger, you can't use the app, and the account is deleted within 7 days, like any account that doesn't finish signing up (age and terms) within 7 days. The date is never kept, in any case. If we find out that an account belongs to someone younger, we delete it.</p>
 
 <h2>10. Security</h2>
 <p>Connections are encrypted (HTTPS). In the database each person can only read the data they're entitled to, and passwords are handled by the sign-in service in hashed form. No system is 100% secure: if a breach affecting you ever happens, we'll notify you as the law requires.</p>

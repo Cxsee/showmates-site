@@ -23,7 +23,7 @@
 </div></header>
 <main>
 <h1>Informativa sulla privacy</h1>
-<p class="updated">In vigore dal 1° ottobre 2026 · aggiornata il 1° novembre 2026 · versione 2026-10</p>
+<p class="updated">In vigore dal 1° ottobre 2026 · aggiornata il 10 dicembre 2026 · versione 2026-10</p>
 
 <div class="box">
 <p><strong>In breve.</strong> Raccogliamo solo quello che serve a far funzionare l'app: il tuo account, quello che guardi e quello che condividi con gli amici. Non vendiamo i tuoi dati, non mostriamo pubblicità e non facciamo profilazione pubblicitaria. Per i consigli personalizzati l'app costruisce un profilo dei tuoi gusti, che puoi spegnere quando vuoi (<a href="#consigli">dettagli</a>). Puoi esportare i tuoi dati o eliminare l'account in qualsiasi momento dall'app.</p>
@@ -31,13 +31,14 @@
 
 <h2>1. Chi è il titolare del trattamento</h2>
 <p>Andrea Caselli, Italia. Contatto per qualsiasi richiesta sulla privacy: <a href="mailto:support@showmates.app">support@showmates.app</a>.</p>
-<p>Questa informativa riguarda l'app Showmates per Android e il sito showmates.app.</p>
+<p>Questa informativa riguarda l'app Showmates per Android e iPhone e il sito showmates.app.</p>
 
 <h2>2. Quali dati raccogliamo</h2>
 <h3>Account</h3>
 <ul>
   <li>Indirizzo email e password. La password è gestita dal servizio di accesso (Supabase Auth) e salvata solo in forma cifrata: noi non la vediamo.</li>
-  <li>Se accedi con Google: indirizzo email, nome e immagine del profilo Google.</li>
+  <li>Se accedi con Google (su Android): indirizzo email, nome e immagine del profilo Google.</li>
+  <li>Se accedi con Apple (su iPhone): l'identificativo del tuo account Apple e l'indirizzo email che Apple ci passa, che può essere un indirizzo di inoltro se scegli di nascondere il tuo. Il nome non lo riceviamo.</li>
   <li>Nome utente, lingua dell'app, scelta tra profilo pubblico o privato, data e versione dei termini accettati.</li>
   <li>La data di nascita, che ti chiediamo all'iscrizione solo per verificare che tu abbia almeno 16 anni: la controlliamo e non la conserviamo. Teniamo solo il fatto che l'età è stata verificata e quando.</li>
 </ul>
@@ -64,9 +65,9 @@
 <p>I servizi di streaming a cui sei abbonato (Netflix, Prime Video…) restano salvati solo sul telefono, non nel tuo account: li mandiamo ai nostri server solo quando calcoliamo i consigli, per preferire i titoli che puoi vedere. Non salviamo la lista dei servizi; nei consigli calcolati resta solo l'indicazione "Su Netflix" accanto ai titoli che puoi vedere. La lista si cancella quando esci dall'account o cambi telefono.</p>
 <h3>Dati del dispositivo</h3>
 <ul>
-  <li>Un identificativo per le notifiche push (Firebase Cloud Messaging), se le permetti.</li>
+  <li>Su Android, un identificativo per le notifiche push (Firebase Cloud Messaging), se le permetti. Su iPhone le notifiche le prepara il telefono stesso e non raccogliamo identificativi per le push.</li>
   <li>Il fuso orario del telefono, per contare giorni, statistiche e sfida del giorno secondo la tua ora. Non è visibile agli altri utenti.</li>
-  <li>Rapporti sugli errori (Firebase Crashlytics) quando l'app si chiude per un errore o ne incontra uno che riesce a gestire: modello del telefono, versione di Android e dell'app, dettagli tecnici dell'errore e un identificativo dell'installazione. Non contengono il tuo nome né la tua email. Puoi disattivarli da Profilo → Impostazioni → "Invia rapporti sugli errori".</li>
+  <li>Solo su Android, rapporti sugli errori (Firebase Crashlytics) quando l'app si chiude per un errore o ne incontra uno che riesce a gestire: modello del telefono, versione di Android e dell'app, dettagli tecnici dell'errore e un identificativo dell'installazione. Non contengono il tuo nome né la tua email. Puoi disattivarli da Profilo → Impostazioni → "Invia rapporti sugli errori".</li>
   <li>Il paese per i servizi di streaming, ricavato dalle impostazioni del telefono.</li>
   <li>Registri tecnici dei server (per esempio indirizzo IP e ora delle richieste), conservati dai nostri fornitori per sicurezza.</li>
 </ul>
@@ -90,7 +91,7 @@
 <tr><th>Finalità</th><th>Base giuridica</th></tr>
 <tr><td>Creare e gestire l'account, far funzionare l'app e le sue funzioni sociali e di gioco</td><td>Esecuzione del contratto (i Termini d'uso)</td></tr>
 <tr><td>Email di servizio: codici di verifica e di recupero della password</td><td>Esecuzione del contratto</td></tr>
-<tr><td>Notifiche push</td><td>Il tuo consenso, dato con il permesso di Android e revocabile in qualsiasi momento</td></tr>
+<tr><td>Notifiche push</td><td>Il tuo consenso, dato con il permesso del telefono (Android o iPhone) e revocabile in qualsiasi momento</td></tr>
 <tr><td>Sicurezza, prevenzione degli abusi (compreso il controllo anti-bot all'iscrizione, se attivo), limiti d'uso, moderazione delle segnalazioni</td><td>Legittimo interesse a proteggere gli utenti e il servizio, obblighi di legge</td></tr>
 <tr><td>Rapporti sugli errori per correggere i bug</td><td>Legittimo interesse; sono accesi di default e puoi opporti disattivandoli da Profilo → Impostazioni → "Invia rapporti sugli errori"</td></tr>
 <tr><td>Consigli personalizzati (profilo dei gusti, vedi sotto)</td><td>Legittimo interesse a suggerirti cosa guardare; puoi opporti in qualsiasi momento da Profilo → Impostazioni → "Consigli personalizzati"</td></tr>
@@ -115,8 +116,9 @@
 <div class="table-wrap"><table>
 <tr><th>Fornitore</th><th>Per cosa</th><th>Dove</th></tr>
 <tr><td>Supabase</td><td>Database, accesso, file (foto del profilo), funzioni del server</td><td>Unione Europea (Francoforte)</td></tr>
-<tr><td>Google Firebase</td><td>Notifiche push e rapporti sugli errori</td><td>UE e USA</td></tr>
+<tr><td>Google Firebase</td><td>Notifiche push e rapporti sugli errori (solo su Android)</td><td>UE e USA</td></tr>
 <tr><td>Google</td><td>Accesso con Google, se lo usi</td><td>UE e USA</td></tr>
+<tr><td>Apple</td><td>Accesso con Apple, se lo usi</td><td>USA</td></tr>
 <tr><td>Resend</td><td>Invio delle email con i codici</td><td>USA</td></tr>
 <tr><td>Groq</td><td>Intelligenza artificiale (senza dati personali)</td><td>USA</td></tr>
 <tr><td>The Movie Database (TMDB)</td><td>Dati e immagini di serie e film. Le immagini il telefono le scarica direttamente da TMDB, che vede quindi l'indirizzo IP</td><td>USA</td></tr>
@@ -148,7 +150,7 @@
 <p>Per tutto il resto scrivi a <a href="mailto:support@showmates.app">support@showmates.app</a>: rispondiamo entro 30 giorni. Hai anche il diritto di presentare reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it">garanteprivacy.it</a>).</p>
 
 <h2>9. Età minima</h2>
-<p>Showmates è pensata per persone dai 16 anni in su. Se ti iscrivi con l'email chiediamo la data di nascita all'iscrizione: se risulta un'età inferiore, l'account non viene creato. Se entri con Google la chiediamo subito dopo l'accesso: se risulta un'età inferiore non puoi usare l'app, e l'account viene cancellato entro 7 giorni, come ogni account che non completa la registrazione (età e condizioni) entro 7 giorni. La data non viene conservata, in nessun caso. Se scopriamo che un account appartiene a una persona più giovane, lo eliminiamo.</p>
+<p>Showmates è pensata per persone dai 16 anni in su. Se ti iscrivi con l'email chiediamo la data di nascita all'iscrizione: se risulta un'età inferiore, l'account non viene creato. Se entri con Google o con Apple la chiediamo subito dopo l'accesso: se risulta un'età inferiore non puoi usare l'app, e l'account viene cancellato entro 7 giorni, come ogni account che non completa la registrazione (età e condizioni) entro 7 giorni. La data non viene conservata, in nessun caso. Se scopriamo che un account appartiene a una persona più giovane, lo eliminiamo.</p>
 
 <h2>10. Sicurezza</h2>
 <p>Le connessioni sono cifrate (HTTPS). Nel database ogni persona può leggere solo i dati che le spettano, e le password sono gestite dal servizio di accesso in forma cifrata. Nessun sistema è sicuro al 100%: se dovesse succedere una violazione che ti riguarda, ti avviseremo come prevede la legge.</p>
