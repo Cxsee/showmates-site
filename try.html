@@ -54,16 +54,16 @@
           progress: 'Domanda {n} di {total} · {show}', spoiler: 'Domande su {show}: potrebbero svelare qualcosa della trama.',
           right: 'Giusta!', wrong: 'Sbagliata. La risposta giusta è: {a}', rightMark: 'risposta giusta', wrongMark: 'la tua risposta',
           next: 'Avanti', result: 'Vedi il risultato', score: 'risposte giuste su {show}',
-          pitch: 'Con l’app di Showmates, gratis su Android, giochi la sfida del giorno con la classifica, sfidi gli amici sulle serie che seguite e tieni il conto di tutto quello che guardi.',
-          join: 'Scarica da Google Play', again: 'Rigioca',
+          pitch: 'Con l’app di Showmates, gratis su Android e iPhone, giochi la sfida del giorno con la classifica, sfidi gli amici sulle serie che seguite e tieni il conto di tutto quello che guardi.',
+          join: 'Scarica da Google Play', joinIos: 'Scarica dall’App Store', again: 'Rigioca',
           credit: 'Domanda scritta dall’IA a partire da {source}' },
     en: { title: 'Sample quiz', loading: 'Loading the quiz…', none: 'There’s no sample quiz today. Try again tomorrow!',
           error: 'That didn’t work, try again soon.', retry: 'Try again',
           progress: 'Question {n} of {total} · {show}', spoiler: 'Questions about {show} may reveal plot details.',
           right: 'Correct!', wrong: 'Wrong. The right answer is: {a}', rightMark: 'right answer', wrongMark: 'your answer',
           next: 'Next', result: 'See your score', score: 'right answers on {show}',
-          pitch: 'With the Showmates app, free on Android, you play the daily challenge with the leaderboard, challenge your friends on the shows you both follow and keep track of everything you watch.',
-          join: 'Get it on Google Play', again: 'Play again',
+          pitch: 'With the Showmates app, free on Android and iPhone, you play the daily challenge with the leaderboard, challenge your friends on the shows you both follow and keep track of everything you watch.',
+          join: 'Get it on Google Play', joinIos: 'Download on the App Store', again: 'Play again',
           credit: 'AI-written question based on {source}' }
   };
   var root = document.getElementById('quiz'), live = document.getElementById('live'), lang, data = null, failed = false, i = 0, correct = 0, picked = null;
@@ -93,7 +93,7 @@
     if (!list.length) { live.textContent = T[lang].none; root.append(el('p', 'updated', T[lang].none)); return; }
     if (i >= list.length) {
       var sc = el('p', 'score', correct + ' / ' + list.length); sc.tabIndex = -1; target = sc;
-      var join = el('a', 'pill', T[lang].join); join.href = 'https://play.google.com/store/apps/details?id=app.showmates&referrer=' + encodeURIComponent('utm_source=' + (/[?&]src=daily(?![\w-])/.test(location.search) ? 'daily' : 'try') + '&utm_medium=site');
+      var ios = /iPhone|iPad|iPod/.test(navigator.userAgent), join = el('a', 'pill', ios ? T[lang].joinIos : T[lang].join); join.href = ios ? 'https://apps.apple.com/app/id6845506923' : 'https://play.google.com/store/apps/details?id=app.showmates&referrer=' + encodeURIComponent('utm_source=' + (/[?&]src=daily(?![\w-])/.test(location.search) ? 'daily' : 'try') + '&utm_medium=site');
       root.append(sc, el('p', 'updated', t('score', { show: name })), el('p', null, T[lang].pitch), join,
         btn('again', T[lang].again, function () { i = 0; correct = 0; picked = null; render('q'); }));
     } else {
