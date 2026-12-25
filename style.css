@@ -149,3 +149,188 @@ footer .featured img { display: block; height: 32px; width: auto; }
 .quiz .again { display: block; margin: 16px 0 0; background: none; border: 0; padding: 8px 0; color: var(--accent); text-decoration: underline; }
 .quiz :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .quiz h2.q:focus, .quiz .score:focus { outline: none; }
+
+/* ---- sfida web (quiz.js): stesso elemento main.quiz.sfida, le regole .quiz di /try non cambiano ---- */
+.sfida #gioco { min-height: 280px; margin: 18px 0; }
+.sfida #gioco h2 { margin: 8px 0; font-size: 22px; }
+.sfida #gioco h3 { margin: 0 0 4px; }
+.sfida #gioco h1:focus, .sfida #gioco h2:focus, .sfida legend:focus { outline: none; }
+.sfida :focus-visible { outline-color: var(--accent); } /* l'oro sull'avorio non arriva a 3:1 */
+/* mentre si gioca il titolo si fa piccolo e l'introduzione lascia il posto alla domanda */
+.sfida.in-gioco > h1 { font-size: 22px; color: var(--muted); }
+.sfida.in-gioco > h1 ~ :not(.sr):has(~ #gioco) { display: none; }
+.sfida.in-gioco #gioco { margin-top: 6px; }
+.sfida #gioco[data-stato=domanda] ~ .testi > :not(.nota) { display: none; }
+.sfida .centro { text-align: center; text-wrap: balance; }
+.sfida .pill { min-height: 48px; padding: 12px 20px; text-align: center; line-height: 1.35; }
+.sfida .pill.alt, .sfida button.pill.alt { background: transparent; color: var(--text); border: 1px solid var(--muted); padding: 11px 19px; }
+.sfida .pill:not(.alt) { background: #f2c14e; border: 1px solid var(--accent); } /* l'oro del tabellone nei due temi: sull'avorio lo stacca il bordo, che si vede anche con il contrasto elevato di Windows */
+.sfida .pill[aria-disabled] { opacity: .7; cursor: default; }
+.sfida .again { min-height: 44px; margin: 4px 0 0; text-align: left; }
+.sfida .az { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+.sfida .az .pill, .sfida .nav .pill { margin: 0; }
+.sfida .nav { display: flex; gap: 10px; margin-top: 14px; }
+.sfida .nav .pill[type=submit] { flex: 1; }
+.sfida progress { display: block; width: 100%; height: 6px; margin-bottom: 14px; accent-color: var(--accent); }
+.sfida #passo { margin: 0 0 6px; }
+.sfida fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.sfida legend { font-weight: 700; font-size: 20px; line-height: 1.35; padding: 0; margin: 0 0 12px; overflow-wrap: anywhere; }
+.sfida .opt { margin-bottom: 8px; border-color: var(--muted); font-weight: 700; line-height: 1.35; cursor: pointer; }
+.sfida .opt input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--accent); }
+.sfida .opt span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.sfida .opt:has(input:checked) { border: 2px solid var(--accent); padding: 11px 15px; }
+.sfida .opt:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sfida .opt input:focus-visible { outline: none; }
+.sfida .avviso { color: var(--err); font-weight: 700; margin: 8px 0; }
+.sfida .avviso:empty { display: none; }
+header.top nav a[data-lang-link] { padding: 11px 0; margin: -11px 0; } /* tocco comodo, testata alta come prima */
+.sfida .tab ul { list-style: none; padding: 0; margin: 8px 0; }
+.sfida .tab li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+.sfida .manuale { display: block; font-size: 14px; color: var(--muted); }
+.sfida textarea { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; font: inherit; font-size: 16px; border: 1px solid var(--muted); border-radius: 12px; background: var(--surface); color: var(--text); }
+.sfida summary { min-height: 44px; display: list-item; align-content: center; font-weight: 700; cursor: pointer; }
+.sfida details ol { padding-left: 20px; }
+.sfida details li { margin: 0 0 14px; }
+.sfida details li p { margin: 2px 0; }
+.sfida details .dom { font-weight: 700; }
+.sfida .app p { margin: 6px 0; }
+/* il tabellone: sala buia uguale nei due temi, cifre su palette, file di poltrone (quiz-card.js). Il titolo della pagina resta per chi ascolta */
+.sfida.riquadrato { padding-top: 14px; }
+.sfida.riquadrato > h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.sfida.riquadrato #gioco { max-width: 460px; margin: 0 auto 18px; }
+.quadro { --piena: #f2c14e; --vuota: #665f62; padding: 14px 16px; text-align: center; color: #f1ece2; border: 1px solid #5b4a22; border-radius: 18px;
+  background: #0e0d12 radial-gradient(90% 60% at 50% 42%, rgba(242,193,78,.16), transparent) no-repeat; }
+.quadro p { margin: 0; color: inherit; } /* fuori dal quadro ogni p ha il colore del tema */
+.quadro .occhiello { color: #c4bcae; font-size: 13px; line-height: 1.3; font-weight: 600; }
+.quadro .serie { font: 28px/1.05 "Bebas", Impact, sans-serif; letter-spacing: 1px; color: #f2c14e; margin-top: 2px; text-wrap: balance; overflow-wrap: anywhere; }
+.sfida #gioco .quadro h2 { font-size: 16px; font-weight: 800; line-height: 1.3; letter-spacing: 0; margin: 6px 0 0; }
+.sfida #gioco .quadro h2.esito { font: clamp(34px, 11.2vw, 46px)/1 "Bebas", Impact, sans-serif; letter-spacing: .5px; }
+.sfida #gioco .quadro.duello h2 { margin-top: 10px; }
+.sfida #gioco .quadro.win h2 { color: #f2c14e; }
+.quadro .score { font-size: 100px; line-height: .92; letter-spacing: 1px; color: #f2c14e; margin: 6px 0 8px; }
+.quadro .score small { font-size: .5em; color: #c4bcae; margin-left: 2px; }
+.quadro.mio .score { font-size: 76px; } /* sul proprio link contano i punteggi degli altri, qui sotto */
+.quadro.mio:has(+ .tab) .score { font-size: 45px; margin: 2px 0 0; } .quadro.mio:has(+ .tab) .fila { display: none; }
+.quadro .serie.lunga { font-size: 22px; }
+.quadro .serie.lunga ~ .grande .score { font-size: 80px; }
+.quadro .righe { display: grid; gap: 8px; margin-top: 14px; }
+.quadro .riga { display: grid; grid-template: "n nome" auto "n fila" auto / 68px 1fr; column-gap: 12px; align-items: center; text-align: left; padding: 8px 12px 8px 8px; border-radius: 12px; background: #17151d; border: 1px solid transparent; }
+.quadro .riga .nome { grid-area: nome; font-size: 14px; line-height: 1.3; font-weight: 700; color: #d8d1c4; text-wrap: balance; }
+.quadro .riga .fila { grid-area: fila; margin-top: 5px; }
+.quadro .riga .num { grid-area: n; padding-top: 5px; font: 60px/57px "Bebas", Impact, sans-serif; text-align: center; color: #f2c14e; border-radius: 8px; background: linear-gradient(#25222d 49%, #0b0a0f 49%, #0b0a0f 51%, #1e1b25 51%); }
+.quadro .riga.vince { border-color: #f2c14e; background: #211c17; }
+.quadro .riga.vince .nome { color: #fff; }
+.quadro .riga.cede { --piena: #c4bcae; }
+.quadro .riga.cede .num { color: #c4bcae; }
+.quadro .riga.attesa { margin-top: 12px; padding-block: 6px; background: transparent; border: 1px dashed #6d6553; }
+.quadro .riga.attesa .num { padding-top: 4px; font-size: 40px; line-height: 40px; color: #c4bcae; }
+.fila { display: block; width: 100%; height: auto; overflow: visible; }
+.fila path { fill: var(--vuota); }
+.fila path.on { fill: var(--piena); }
+/* la rivelazione, solo appena consegnato (760 ms): le poltrone si accendono da sinistra, poi una luce dice com'è finita. Cambiano solo
+   colore, opacità e transform, e si arriva sempre all'aspetto fermo: con "riduci movimento" è già tutto acceso */
+.svela .fila path.on { animation: accendi .2s calc(var(--i, 0) * 36ms) ease-out backwards; }
+.fila path:nth-child(n+4) { --i: 1; } .fila path:nth-child(n+6) { --i: 2; } .fila path:nth-child(n+8) { --i: 3; } .fila path:nth-child(n+10) { --i: 4; } .fila path:nth-child(n+12) { --i: 5; }
+.fila path:nth-child(n+14) { --i: 6; } .fila path:nth-child(n+16) { --i: 7; } .fila path:nth-child(n+18) { --i: 8; } .fila path:nth-child(n+20) { --i: 9; }
+.quadro.svela { overflow: hidden; }
+.svela .righe { position: relative; }
+.svela .righe::after { content: ""; position: absolute; left: -16px; right: -16px; top: -25%; height: 100%; opacity: 0; pointer-events: none; background: radial-gradient(closest-side, rgba(242,193,78,.55), transparent); }
+/* vinto: la luce si apre sulla tua riga, che si fa avanti. Pari: le due righe si toccano. Perso: la luce passa con calma da te all'altro */
+.svela.win .righe::after { animation: luce-win .46s .3s ease-out; }
+.svela.win .vince, .svela.win .esito { animation: avanti .46s .3s ease-out; }
+.svela.tie .righe::after { animation: luce-tie .46s .3s ease-out; }
+.svela.tie .riga { animation: tocco .46s .3s ease-in-out; }
+.svela.tie .riga + .riga { animation-name: tocco2; }
+.svela.loss .righe::after { animation: luce-loss .56s .2s ease-in-out; }
+@keyframes accendi { from { fill: var(--vuota); } 50% { fill: #fff6dc; } }
+@keyframes avanti { 40% { transform: scale(1.04); } }
+@keyframes tocco { 40% { transform: translateY(4px); } }
+@keyframes tocco2 { 40% { transform: translateY(-4px); } }
+@keyframes luce-win { from { transform: scale(.5); } 40% { opacity: 1; } to { transform: scale(1.2); } }
+@keyframes luce-tie { from { transform: translateY(25%) scale(.7, .1); } 40% { opacity: 1; } to { transform: translateY(25%) scale(1.1, .9); } }
+@keyframes luce-loss { 25% { opacity: .5; transform: none; } 75% { opacity: .8; } to { transform: translateY(50%); } }
+.sfida .piccola, .sfida .fatti { margin: 0; font-size: 13px; line-height: 1.4; text-align: center; text-wrap: balance; color: var(--muted); }
+.sfida .fatti { margin-top: 10px; font-weight: 700; color: var(--text); }
+.sfida details + .piccola { margin: 20px 0 0; text-align: left; }
+/* copia del link ed esito di un invio */
+.sfida .again.copia { align-self: center; margin: 0 auto; padding: 8px 16px; font-size: 15px; font-weight: 600; text-align: center; }
+.sfida .detto { scroll-margin-bottom: 16px; }
+.sfida .detto .piccola { font-size: 14px; color: var(--text); }
+.sfida .detto:not(:empty) { margin: -6px 0 16px; }
+.sfida .carta .detto:last-child:not(:empty) { margin: 6px 0 0; }
+/* immagine del risultato (dentro un details): anteprima grande, formato, salvataggio */
+.sfida .carta .forme { display: flex; width: max-content; max-width: 100%; margin: 8px auto 14px; padding: 3px; border: 1px solid var(--muted); border-radius: 999px; }
+.sfida .forme label { position: relative; display: grid; place-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; font-size: 15px; font-weight: 700; cursor: pointer; }
+.sfida .forme input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.sfida .forme label:has(:checked) { background: var(--text); color: var(--bg); }
+@media (forced-colors: active) { .sfida .forme label:has(:checked) { outline: 2px solid Highlight; outline-offset: -3px; } }
+.sfida .forme label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sfida .foto { width: min(100%, 236px); aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 14px; overflow: hidden; background: #0e0d12; border: 1px solid #5b4a22; }
+.sfida .foto[data-forma=quadrato] { width: min(100%, 300px); aspect-ratio: 1; }
+.sfida .foto img { display: block; width: 100%; height: 100%; }
+.sfida .foto img:not([src]) { visibility: hidden; }
+.sfida .carta .az { margin: 14px 0 12px; }
+.sfida .carta .again { display: block; }
+.sfida .carta .pill:disabled { opacity: .5; }
+.sfida .carta .pill[hidden] { display: none; }
+.sfida .tab .piccola { text-align: left; margin-bottom: 8px; }
+.sfida .quadro + .piccola { margin-top: 10px; }
+.sfida.riquadrato .spoiler { margin: 6px 0 0; padding: 0; color: var(--text); background: none; border: 0; font-size: 13px; line-height: 1.4; text-align: center; text-wrap: balance; }
+.sfida.riquadrato .az { margin: 12px 0; }
+.sfida .az .piccola { margin: -1px 0 3px; }
+.sfida .tab h3 { text-wrap: balance; }
+.sfida.riquadrato #gioco > .az + .updated, .sfida.riquadrato .testi .nota:only-child { max-width: none; text-align: center; text-wrap: balance; }
+.sfida #altri { margin-top: 22px; }
+/* telefoni bassi: si stringe, non si nasconde nulla */
+@media (max-height: 620px) { .quadro { padding: 10px 14px; } .quadro .score, .quadro .serie.lunga ~ .grande .score { font-size: 76px; margin: 2px 0 4px; } .quadro .riga.attesa { margin-top: 8px; padding-block: 4px; } }
+
+/* ---- testo editoriale delle pagine tracker (/it/, /en/) e quiz ---- */
+main { overflow-x: clip; } /* il fascio di luce di .hero è più largo di un telefono */
+.testi h2 { font: 30px/1.1 "Bebas", Impact, sans-serif; letter-spacing: .5px; margin: 44px 0 8px; text-wrap: balance; }
+.testi h3 { margin: 0 0 2px; text-wrap: balance; }
+.testi p { margin: 0 0 12px; max-width: 64ch; text-wrap: pretty; }
+.testi .passi { list-style: none; counter-reset: passo; margin: 14px 0 18px; padding: 0; }
+.testi .passi li { counter-increment: passo; position: relative; margin: 0; padding: 14px 0 14px 46px; border-top: 1px solid var(--line); }
+.testi .passi li::before { content: counter(passo); position: absolute; left: 4px; top: 14px; font: 38px/1 "Bebas", Impact, sans-serif; color: var(--accent); }
+.testi .passi p, .testi .faq p, .testi .box ul { margin: 0; }
+.testi .faq, .testi .due { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 20px 28px; margin-top: 14px; }
+.testi .due { gap: 12px; }
+.testi .due .box { margin: 0; }
+.testi .due ul { padding-left: 18px; }
+.testi .pill.alt { background: transparent; color: var(--text); border: 1px solid var(--muted); }
+.testi .nota { margin-top: 36px; color: var(--muted); font-size: 14px; }
+.testi .links { margin-top: 44px; }
+.testi .store { margin: 18px 0 0; max-width: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.testi .hero .store { justify-content: center; }
+.testi .store .pill { margin: 0; }
+
+/* ---- scelta del quiz: elenchi /it/quiz/ e /en/quiz/, /quiz/ e #altri. Pannelli bui come il tabellone, ogni card è un link ---- */
+.sale { list-style: none; display: grid; gap: 10px; margin: 14px 0 20px; padding: 0; }
+.sale li { display: grid; margin: 0; }
+.sale a { display: grid; grid-template-columns: 1fr auto; align-content: center; align-items: center; column-gap: 12px; min-height: 64px; padding: 11px 16px 10px; text-decoration: none; color: #f1ece2;
+  border: 1px solid #5b4a22; border-radius: 14px; background: #0e0d12 radial-gradient(80% 120% at 50% 100%, rgba(242,193,78,.13), transparent) no-repeat; }
+.sale a:hover { border-color: #f2c14e; }
+.sale a:focus-visible, .scelta a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.sale b { font: 27px/1.05 "Bebas", Impact, sans-serif; letter-spacing: 1px; color: #f2c14e; }
+.sale span { grid-column: 1; font-size: 14px; line-height: 1.35; font-weight: 600; color: #d8d1c4; }
+.sale a::after { content: ""; grid-area: 1 / 2 / 3; width: 9px; height: 9px; margin-right: 3px; border: solid #f2c14e; border-width: 2px 2px 0 0; transform: rotate(45deg); }
+/* card grandi: la fila di poltrone sta al posto della freccia, la prima è presa. Col mouse si accendono da sinistra */
+.grandi { grid-template-columns: repeat(auto-fit, minmax(min(100%, 226px), 1fr)); gap: 14px; margin: 22px 0; }
+.grandi a { display: flex; flex-direction: column; align-items: stretch; padding: 20px 18px 18px; border-radius: 18px; text-align: center; }
+.grandi b { font-size: 33px; }
+.grandi span { margin-top: 2px; font-size: 15px; }
+.grandi a::after { order: 1; width: 100%; max-width: 300px; height: auto; aspect-ratio: 348 / 56; margin: 16px auto 14px; border: 0; transform: none; background: linear-gradient(#f2c14e, #f2c14e) 0 / 12.4% 100% no-repeat #665f62;
+  -webkit-mask: url("img/sfida/fila.svg") center / 100% 100% no-repeat; mask: url("img/sfida/fila.svg") center / 100% 100% no-repeat; transition: background-size .45s ease-out; }
+.grandi a:hover::after { background-size: 100% 100%; }
+.grandi i { order: 2; font-style: normal; font-size: 14px; font-weight: 700; }
+.grandi small { order: 3; margin: 2px 0 16px; font-size: 14px; line-height: 1.4; color: #c4bcae; text-wrap: balance; }
+.grandi em { order: 4; margin-top: auto; padding: 11px 18px; border-radius: 99px; font-style: normal; font-weight: 700; line-height: 1.35; background: #f2c14e; color: #1f1503; }
+.scelta .poi { margin-top: 32px; }
+.scelta .poi + .nota { margin-top: 12px; }
+.corta section { max-width: 520px; }
+/* /quiz/: con JavaScript resta una lingua sola */
+[data-lingua=it] .corta > [lang=en], [data-lingua=en] .corta > [lang=it] { display: none; }
+:root:not([data-lingua]) .corta section + section { margin-top: 40px; }
+.corta .nota { margin-top: 20px; }
+/* pagina d'invito: con JavaScript le altre serie si vedono solo dentro il risultato (quiz.js mette aria-busy appena parte) */
+#gioco[aria-busy] ~ #altri { display: none; }

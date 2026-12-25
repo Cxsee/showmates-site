@@ -10,9 +10,9 @@
 <meta name="description" content="Track TV shows, anime and movies, watch with friends, play quizzes and challenges. Spoiler-free.">
 <link rel="canonical" href="https://showmates.app/">
 <link rel="alternate" hreflang="x-default" href="https://showmates.app/">
-<!-- la home è una pagina sola con le due lingue: ?lang= sceglie quale mostrare, così i motori hanno un indirizzo per lingua (voce 87) -->
-<link rel="alternate" hreflang="it" href="https://showmates.app/?lang=it">
-<link rel="alternate" hreflang="en" href="https://showmates.app/?lang=en">
+<!-- una pagina per lingua per i motori: /it/ e /en/. La home resta bilingue e ?lang= sceglie ancora la lingua (vecchi link) -->
+<link rel="alternate" hreflang="it" href="https://showmates.app/it/">
+<link rel="alternate" hreflang="en" href="https://showmates.app/en/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Showmates">
 <meta property="og:title" content="Showmates · Serie TV, anime e film con gli amici">
@@ -40,7 +40,7 @@
 <!--email_off-->
 <header class="top"><div class="bar">
   <a class="brand" href="index.html"><span class="logo"></span>Showmates</a>
-  <nav><a href="#" data-set-lang="it" lang="it">IT</a><a href="#" data-set-lang="en" lang="en">EN</a></nav>
+  <nav><a href="/it/" data-set-lang="it" hreflang="it" lang="it">IT</a><a href="/en/" data-set-lang="en" hreflang="en" lang="en">EN</a></nav>
 </div></header>
 
 <main>
@@ -60,6 +60,10 @@
     <div class="card"><h3>Sfide e quiz</h3><p>Sfida gli amici sulle serie che avete visto, solo fin dove siete arrivati.</p></div>
     <div class="card"><h3>Ripassino senza spoiler</h3><p>Il riassunto di quello che è successo finora, prima del prossimo episodio.</p></div>
     <div class="card"><h3>Il tuo anno in serie</h3><p>Statistiche e un Wrapped da condividere.</p></div>
+  </div>
+  <div class="links">
+    <a href="/it/">Seguire una serie con gli amici</a>
+    <a href="/it/quiz/">Quiz su serie TV e anime</a>
   </div>
   <div class="links">
     <a href="it/privacy.html">Informativa sulla privacy</a>
@@ -87,6 +91,10 @@
     <div class="card"><h3>Challenges and quizzes</h3><p>Challenge your friends on the shows you've watched, only up to where you both are.</p></div>
     <div class="card"><h3>Spoiler-free recap</h3><p>A recap of what happened so far, before the next episode.</p></div>
     <div class="card"><h3>Your year in shows</h3><p>Stats and a Wrapped to share.</p></div>
+  </div>
+  <div class="links">
+    <a href="/en/">Follow a show with friends</a>
+    <a href="/en/quiz/">TV and anime quizzes</a>
   </div>
   <div class="links">
     <a href="en/privacy.html">Privacy Policy</a>
@@ -119,8 +127,8 @@
       document.querySelectorAll('[data-lang]').forEach(function (s) { s.hidden = s.getAttribute('data-lang') !== lang; });
     }
     var q = (location.search.match(/[?&]lang=(it|en)(?![a-z])/) || [])[1];
-    if (q) document.querySelector('link[rel=canonical]').href = 'https://showmates.app/?lang=' + q;
     show(q || saved || ((navigator.language || 'en').toLowerCase().indexOf('it') === 0 ? 'it' : 'en'));
+    // link veri per motori e pagina senza JavaScript; qui la lingua cambia sul posto, senza perdere invito (?u=) e provenienza (?src=)
     document.querySelectorAll('[data-set-lang]').forEach(function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();
@@ -143,7 +151,7 @@
     try {
       if (!sessionStorage.getItem('v')) {
         sessionStorage.setItem('v', '1');
-        var ref = ''; try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+        var ref = ''; try { ref = document.referrer ? new window.URL(document.referrer).hostname : ''; } catch (e) {}
         fetch(URL.replace('join_waitlist', 'log_visit'), { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + KEY },
           body: JSON.stringify({ p_source: inv ? 'invite' : src, p_path: location.pathname, p_lang: document.documentElement.lang === 'it' ? 'it' : 'en', p_referrer: ref }) }).catch(function () {});
       }

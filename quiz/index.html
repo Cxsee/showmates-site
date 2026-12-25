@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- GitHub Pages non manda header: CSP e referrer via meta (frame-ancestors qui non vale). Indirizzo corto stampato sulla card del risultato: fuori dai motori, le pagine indicizzabili sono /it/quiz/ e /en/quiz/. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz · Showmates</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="10 domande su Breaking Bad, One Piece o Grey’s Anatomy. · 10 questions on Breaking Bad, One Piece or Grey’s Anatomy.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Showmates">
+<meta property="og:title" content="Quiz: sfida un amico · Challenge a friend">
+<meta property="og:description" content="10 domande su Breaking Bad, One Piece o Grey’s Anatomy. · 10 questions on Breaking Bad, One Piece or Grey’s Anatomy.">
+<meta property="og:image" content="https://showmates.app/img/og-en.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="Showmates: TV shows, anime and movies with your friends. Spoiler-free.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Quiz: sfida un amico · Challenge a friend">
+<meta name="twitter:description" content="10 domande su Breaking Bad, One Piece o Grey’s Anatomy. · 10 questions on Breaking Bad, One Piece or Grey’s Anatomy.">
+<meta name="twitter:image" content="https://showmates.app/img/og-en.png">
+<meta name="twitter:image:alt" content="Showmates: TV shows, anime and movies with your friends. Spoiler-free.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#09090c">
+<!-- prima del disegno: sceglie la lingua. Senza JavaScript restano tutte e due -->
+<script src="/quiz/lingua.js"></script>
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="brand" href="/"><span class="logo"></span>Showmates</a>
+  <nav><a href="/quiz/?lang=it" hreflang="it" lang="it">Italiano</a><a href="/quiz/?lang=en" hreflang="en" lang="en">English</a></nav>
+</div></header>
+<main class="testi scelta corta">
+  <section lang="it">
+    <h1>Tocca a te</h1>
+    <p>Su quale serie ti hanno sfidato? Rispondi a 10 domande, poi manda il tuo punteggio a chi ha condiviso l’immagine.</p>
+    <ul class="sale" role="list">
+      <li><a href="/it/quiz/breaking-bad/?src=card"><b>Breaking Bad</b> <span>Stagioni 1–4</span></a></li>
+      <li><a href="/it/quiz/one-piece/?src=card"><b>One Piece</b> <span>Anime del 1999, episodi 1–61</span></a></li>
+      <li><a href="/it/quiz/greys-anatomy/?src=card"><b>Grey’s Anatomy</b> <span>Stagioni 1–3</span></a></li>
+    </ul>
+    <p>Se ti è arrivato un link di sfida, apri quello: dentro c’è il punteggio da battere.</p>
+    <p class="nota">Gratis, nel browser, senza account. Quiz non ufficiali. <a href="/it/privacy.html#quiz">Privacy</a></p>
+  </section>
+  <section lang="en">
+    <h1>Your turn</h1>
+    <p>Which show were you challenged on? Answer 10 questions, then send your score to whoever shared the image.</p>
+    <ul class="sale" role="list">
+      <li><a href="/en/quiz/breaking-bad/?src=card"><b>Breaking Bad</b> <span>Seasons 1–4</span></a></li>
+      <li><a href="/en/quiz/one-piece/?src=card"><b>One Piece</b> <span>1999 anime, episodes 1–61</span></a></li>
+      <li><a href="/en/quiz/greys-anatomy/?src=card"><b>Grey’s Anatomy</b> <span>Seasons 1–3</span></a></li>
+    </ul>
+    <p>If you got a challenge link, open that instead: it shows the score to beat.</p>
+    <p class="nota">Free, in your browser, no account. Unofficial quizzes. <a href="/en/privacy.html#quiz">Privacy</a></p>
+  </section>
+</main>
+</body>
+</html>
