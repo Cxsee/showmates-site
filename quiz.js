@@ -15,7 +15,9 @@
       noteRe: 'Chi ti ha sfidato vedrà il nuovo risultato solo se gli rispondi.',
       dared: 'Ti hanno sfidato su', beatTitle: 'Il punteggio da battere', matchTitle: 'Il punteggio da eguagliare',
       beat: 'A te le stesse domande', match: 'Puoi ancora pareggiare', facts: '{t} domande\u00a0· senza timer\u00a0· gratis\u00a0· senza account',
-      altrove: 'Hai già giocato? Apri il link nel browser di prima.',
+      gia: 'Ho già giocato: mostrami i punteggi', giaTop: 'I punteggi di questa sfida', giaPrimo: 'Chi ha lanciato la sfida', giaAltri: 'Chi ha giocato dal suo link', giaNessuno: 'Ancora nessuno.',
+      giaTesto: 'Qui non possiamo riconoscerti: il tuo risultato si riapre solo dal browser dove hai giocato, che può essere quello dentro un’app come Instagram o TikTok. Apri il link lì per rivedere le risposte o rispondere.',
+      nonAncora: 'Non ho ancora giocato', giaPlay: 'Rigioca qui', giaNota: 'Se rigiochi qui, questi punteggi non cambiano, ma da questo browser non li rivedrai.',
       accept: 'Accetta la sfida', notYet: 'Devo ancora arrivarci', later: 'Meglio arrivarci prima',
       laterText: 'Il link resta valido fino al {d}: riaprilo quando sei in pari.', back2: 'Torna alla sfida', pass: 'Passala a chi l’ha vista', passed: 'Chi ti ha sfidato vedrà il punteggio di chi gioca, senza nome.', toResult: 'Torna al tuo risultato',
       loading: 'Carico le domande…', progress: 'Domanda {n} di {t}', target: 'da battere: {a}', target2: 'da eguagliare: {a}',
@@ -71,7 +73,9 @@
       noteRe: 'Your challenger will only see your new score if you reply.',
       dared: 'You’ve been challenged on', beatTitle: 'The score to beat', matchTitle: 'The score to match',
       beat: 'You get the same questions', match: 'You can still tie', facts: '{t} questions\u00a0· no time limit\u00a0· free\u00a0· no account',
-      altrove: 'Already played? Open this in the browser you used.',
+      gia: 'I’ve already played: show me the scores', giaTop: 'Scores in this challenge', giaPrimo: 'Who started the challenge', giaAltri: 'Who’s played from their link', giaNessuno: 'No one yet.',
+      giaTesto: 'We can’t recognize you here: you can only reopen your result in the browser where you played, which may be the one inside an app like Instagram or TikTok. Open the link there to review your answers or reply.',
+      nonAncora: 'I haven’t played yet', giaPlay: 'Play again here', giaNota: 'If you play again here, these scores won’t change, but you won’t see them again in this browser.',
       accept: 'Accept the challenge', notYet: 'I’m not there yet', later: 'Catch up first',
       laterText: 'The link works until {d}: open it again when you’re caught up.', back2: 'Back to the challenge', pass: 'Pass it to someone who’s seen it', passed: 'Your challenger will see the score of anyone who plays, without a name.', toResult: 'Back to your score',
       loading: 'Loading the questions…', progress: 'Question {n} of {t}', target: 'to beat: {a}', target2: 'to match: {a}',
@@ -132,6 +136,7 @@
   var qui = codice && codice + (aChi || ''); // il link esatto aperto: due risposte dello stesso amico possono avere lo stesso codice e una sfida diversa
   var picks = [], daChi = null;   // risposte scelte; link d'invito da cui è partita la partita aperta
   var ancora = false; // si rigioca: fuori dalle misure
+  var altrove = false; // ha già giocato in un altro browser: lo dice chi gioca, e la partita vale come rigiocata
   var mie = [];       // {v, at, c, p, f}: versione, scadenza, codice, segreto e link di partenza delle partite finite su questo browser, dalla prima. Le successive sono rigiocate
   var visto = null;   // memoria del browser come l'ha letta questa pagina
   var occupato = false, mosso = false, disegnato = 0;
@@ -230,7 +235,7 @@
     mostra([h, el('p', null, testo), gruppo('az', [
       k === 'missing' || k === 'expired' ? vai('pill', T[lang].toQuiz, pubblica())
         : k === 'off' ? vai('pill', T[lang].home, '/') : btn('pill', T[lang].retry, riprova),
-      k !== 'limit' ? null : ancora ? btn('pill alt', T[lang].toResult, function () { apri(); }) : sfida ? btn('pill alt', T[lang].back2, function () { inizio(); }) : null])], h, 'avviso');
+      k !== 'limit' && riprova !== giaGiocato ? null : ancora ? btn('pill alt', T[lang].toResult, function () { apri(); }) : sfida ? btn('pill alt', T[lang].back2, function () { inizio(); }) : null])], h, 'avviso');
   }
   function scade() { return new Date(sfida.expires_at).toLocaleDateString(lang === 'it' ? 'it-IT' : 'en-US', { day: 'numeric', month: 'long' }); }
   // ---- il tabellone: sala buia nei due temi. Il numero è testo, la fila di poltrone lo ripete solo per gli occhi ----
@@ -255,11 +260,12 @@
   // ---- inizio e invito ----
   function inizio(avviso) {
     var o = tratto(), aperta = P && !P.finished, h, sopra = [];
+    altrove = false;
     if (sfida && !aperta) {
       var tot = sfida.quiz.total, piena = sfida.score >= tot;
       h = el('h2', null, T[lang][piena ? 'matchTitle' : 'beatTitle']);
       sopra = [quadro('invito', T[lang].dared, sfida.quiz['show_' + lang], [h, punteggio(sfida.score, tot), riga('attesa', T[lang][piena ? 'match' : 'beat'])]),
-        el('p', 'fatti', aChi && !mie.length ? T[lang].altrove : t('facts', { t: tot }))]; // una risposta aperta in un altro browser: qui il suo punteggio non c'è
+        el('p', 'fatti', t('facts', { t: tot }))];
     } else { h = el('h2', null, T[lang].ready); sopra = [h]; }
     if (avviso) live.textContent = avviso;
     var nota = ancora ? sfida ? 'noteRe' : 'noteAgain' : !sfida || aperta ? 'note' : giaFatta(sfida.quiz.version) ? null : 'noteInvite';
@@ -269,8 +275,27 @@
         aperta ? btn('pill', T[lang].resume, function () { passa(prossima(), true); })
           : btn('pill', T[lang][sfida ? 'accept' : 'start'], avvia),
         ancora && !aperta ? btn('pill alt', T[lang].toResult, function () { apri(); })
-          : sfida && !aperta ? btn('pill alt', T[lang].notYet, dopo) : null]),
+          : sfida && !aperta ? btn('pill alt', T[lang].notYet, dopo) : null,
+        sfida && !aperta && !mie.length ? btn('again copia', T[lang].gia, giaGiocato) : null]),
       nota && el('p', 'updated', T[lang][nota])]), h, 'inizio');
+  }
+  /// Chi ha già giocato in un altro browser (ha mandato lui il link, o è un amico che torna) legge i punteggi senza rigiocare. Chi sia non lo sappiamo.
+  function giaGiocato() {
+    if (occupato) return;
+    occupato = true; attesa();
+    // su una risposta si leggono i punteggi della sfida di partenza: c'è dentro anche chi ha risposto
+    (aChi ? api('web_quiz_invite', { p_code: aChi }) : Promise.resolve()).then(function (v) {
+      occupato = false;
+      if (!v || v.quiz.slug !== slug) v = sfida;
+      var tot = v.quiz.total, b = v.board, h = el('h2', null, T[lang].giaPrimo), ul = el('ul'), punti = b.scores.map(function (s) { return s.score; });
+      if (v !== sfida && aChi !== codice && punti.indexOf(sfida.score) < 0) punti.unshift(sfida.score); // chi ha risposto dopo aver già giocato non è nel tabellone di partenza
+      punti.forEach(function (n) { ul.append(el('li', null, t('of', { p: n, t: tot }))); });
+      mostra([quadro('mio', T[lang].giaTop, v.quiz['show_' + lang], [h, punteggio(v.score, tot)]),
+        gruppo('box tab', [el('h3', null, T[lang].giaAltri), b.players > punti.length ? el('p', 'updated', t('last', { n: punti.length })) : null, punti.length ? ul : el('p', null, T[lang].giaNessuno)]),
+        el('p', null, T[lang].giaTesto),
+        gruppo('az', [btn('pill alt', T[lang].nonAncora, function () { inizio(); }), btn('pill alt', T[lang].giaPlay, function () { altrove = true; avvia(); })]),
+        el('p', 'updated', T[lang].giaNota)], h, 'avviso');
+    }).catch(function (e) { occupato = false; ferma(causa(e), giaGiocato); });
   }
   function dopo() {
     var h = el('h2', null, T[lang].later);
@@ -286,7 +311,7 @@
     if (occupato) return;
     if (grezzo() !== visto) return apri(); // un'altra finestra ha già iniziato o finito
     occupato = true; attesa();
-    api('web_quiz_start', { p_slug: slug, p_lang: lang, p_code: sfida && codice, p_src: src, p_again: ancora || (sfida ? giaFatta(sfida.quiz.version) : !!mie.length) }).then(function (p) {
+    api('web_quiz_start', { p_slug: slug, p_lang: lang, p_code: sfida && codice, p_src: src, p_again: ancora || altrove || (sfida ? giaFatta(sfida.quiz.version) : !!mie.length) }).then(function (p) {
       occupato = false;
       P = p; daChi = sfida && qui; scrivi();
       history.scrollRestoration = 'manual';
