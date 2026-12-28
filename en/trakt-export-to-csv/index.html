@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- GitHub Pages non manda header: CSP e referrer via meta (frame-ancestors qui non vale). Lo script legge il file scelto: nessuna connessione da script. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trakt Export to CSV: Convert the ZIP in Your Browser</title>
+<meta name="description" content="Choose the ZIP you exported from Trakt and get CSV files of your episodes, movies, ratings and watchlist. It all happens in your browser: nothing is uploaded.">
+<link rel="canonical" href="https://showmates.app/en/trakt-export-to-csv/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Showmates">
+<meta property="og:title" content="Turn your Trakt export into a CSV">
+<meta property="og:description" content="Pick the ZIP, download your history as CSV files for Excel or Google Sheets. Nothing is uploaded.">
+<meta property="og:image" content="https://showmates.app/img/og-en.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="Showmates: TV shows, anime and movies with your friends. Spoiler-free.">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://showmates.app/en/trakt-export-to-csv/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Turn your Trakt export into a CSV">
+<meta name="twitter:description" content="Pick the ZIP, download your history as CSV files for Excel or Google Sheets. Nothing is uploaded.">
+<meta name="twitter:image" content="https://showmates.app/img/og-en.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#09090c">
+<script type="module" src="/en/trakt-export-to-csv/trakt.js"></script>
+</head>
+<body class="csv">
+<header class="top"><div class="bar">
+  <a class="brand" href="/en/"><span class="logo"></span>Showmates</a>
+</div></header>
+<main class="testi">
+  <div class="hero">
+    <h1>Turn your Trakt export into&nbsp;a&nbsp;CSV</h1>
+    <p class="lead">Trakt gives you a ZIP full of JSON files. Choose it here and get your history, ratings and watchlist as tables for Excel or Google Sheets.</p>
+  </div>
+
+  <div class="box csv-file">
+    <label for="file">Your Trakt export</label>
+    <input id="file" type="file" multiple disabled accept=".zip,.json,application/zip,application/x-zip-compressed,application/json" aria-describedby="file-help">
+    <p id="file-help">Choose the ZIP, or drop it anywhere on this page. If your computer has already unzipped it, open the folder and select all the JSON files.</p>
+    <p>Your browser reads the file. Nothing is uploaded, and nothing is kept once you close the page: see <a href="/en/privacy.html#tools">point 16 of the privacy policy</a>.</p>
+    <noscript><p>This tool needs JavaScript, because the conversion runs on your device. Turn it on for this page and reload. The rest of the page explains what you’d get.</p></noscript>
+    <p id="status" role="status"></p>
+  </div>
+  <div id="result" class="csv-out"></div>
+
+  <div>
+    <h2>How to get the export from Trakt</h2>
+    <ol class="passi" role="list">
+      <li><h3>Open your data settings</h3><p>Sign in and go to <a href="https://app.trakt.tv/settings/data">app.trakt.tv/settings/data</a>. From the site, it’s your avatar, then Settings, then Data.</p></li>
+      <li><h3>Start the export</h3><p>Look for Export and press “Export now”. Keep that page open until the download starts. With years of history it can take a while.</p></li>
+      <li><h3>Bring the ZIP here</h3><p>It’s called trakt-export, followed by your username. There’s no need to open it first.</p></li>
+    </ol>
+    <p>Trakt has two help pages about this: <a href="https://support.trakt.tv/articles/9354580">one mentions JSON</a>, <a href="https://support.trakt.tv/articles/9000123">the other JSON or CSV</a>. If your settings page offers a CSV and it has what you need, take that one. This tool is for the ZIP of JSON files.</p>
+    <p class="updated">Steps checked on December 27, 2026, against Trakt’s help pages and its public code.</p>
+
+    <h2>What’s in each CSV</h2>
+    <p>You get up to four files, because episodes and movies don’t have the same columns. Each one opens as its own sheet.</p>
+    <div class="table-wrap csv-names" tabindex="0" role="region" aria-label="What’s in each CSV"><table>
+      <thead><tr><th scope="col">File</th><th scope="col">One row for each</th><th scope="col">What it tells you</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">episodes.csv</th><td>time you watched an episode, so a rewatch gets its own row</td><td>show, season, episode, episode title, date and time</td></tr>
+        <tr><th scope="row">movies.csv</th><td>time you watched a movie</td><td>title, year, date and time</td></tr>
+        <tr><th scope="row">ratings.csv</th><td>rating you gave</td><td>whether it’s for a movie, show, season or episode, the title, the rating, the date</td></tr>
+        <tr><th scope="row">watchlist.csv</th><td>title on your watchlist</td><td>movie, show, season or episode, the title, the date you added it</td></tr>
+      </tbody>
+    </table></div>
+    <p>The tmdb_id column is the number of the show or movie on TMDB, handy when two titles share a name. On an episode’s row it’s still the show’s number. All the files except episodes.csv have the IMDb one too.</p>
+    <p>Dates stay exactly as Trakt writes them, in UTC. An episode you finished at 11 pm in New York carries the next day’s date.</p>
+
+    <h2>What we leave out</h2>
+    <div class="faq">
+      <div><h3>The same plays, twice</h3><p>Trakt lists every play in watched-history and then sums them up in watched-shows and watched-movies. We use the history. If it isn’t there, we use the summaries: you get one row per episode or movie, with the last date only.</p></div>
+      <div><h3>Things you didn’t finish</h3><p>watched-playback holds titles you stopped halfway. They aren’t in the CSV, because you haven’t watched them to the end.</p></div>
+      <div><h3>Lists, comments and the rest</h3><p>Your own lists, favorites, collection, comments, notes, likes and followers aren’t converted. After each conversion you’ll see the names of the files we didn’t use.</p></div>
+    </div>
+
+    <h2>Opening the CSVs in Excel or Google Sheets</h2>
+    <div class="faq">
+      <div><h3>Google Sheets</h3><p>Start a blank sheet, then File, Import, Upload.</p></div>
+      <div><h3>Everything lands in one column</h3><p>That’s Excel set to a language that separates with semicolons. In a blank workbook go to Data, From Text/CSV, pick the file and choose Comma as the delimiter.</p></div>
+      <div><h3>9-1-1 turned into a date</h3><p>Excel does that to titles that look like one. Import the file from the same menu and set Data Type Detection to “Do not detect data types”.</p></div>
+      <div><h3>You want a date you can sort and group</h3><p>In a new column of episodes.csv, use =DATEVALUE(LEFT(E2,10)) and format it as a date. In movies.csv the date is in column C.</p></div>
+      <div><h3>There’s an apostrophe before a title</h3><p>We add it to the few that start with =, +, - or @, such as @midnight. Without it, a spreadsheet would take them for formulas.</p></div>
+    </div>
+
+    <h2>Limits, and how we tested it</h2>
+    <p>We built the test exports ourselves, with the file names and fields from Trakt’s public code. The largest has 100,000 plays. We haven’t tried it on a real person’s export yet, so check the totals against your Trakt profile before you delete anything there.</p>
+    <p>The ZIP can be up to 200 MB. If it has a password, unzip it yourself and choose the JSON files. Do the same on a browser older than Chrome 103, Firefox 113 or Safari 16.4, which can’t open ZIP files on a page.</p>
+    <p>Trakt can change its export at any time. If the file names no longer match, you’ll get a message listing what we found, not an empty CSV. In that case write to <!--email_off--><a href="mailto:support@showmates.app">support@showmates.app</a><!--/email_off-->. The file names are enough, so please don’t send your data.</p>
+
+    <h2>Who made this</h2>
+    <p>We make <a href="/en/">Showmates</a>, a free Android and iPhone app for tracking TV shows, anime and movies with friends, without spoilers. You don’t need it to use this page. It’s on <a href="https://play.google.com/store/apps/details?id=app.showmates&amp;referrer=utm_source%3Dsite%26utm_medium%3Dsite%26utm_campaign%3Dtrakt">Google Play</a> and the <a href="https://apps.apple.com/app/id6845506923">App Store</a>.</p>
+    <p class="nota">Updated December 28, 2026. Written by Showmates. Not affiliated with Trakt.</p>
+  </div>
+  <div class="links">
+    <a href="/en/">About Showmates</a>
+    <a href="/en/privacy.html">Privacy Policy</a>
+    <a href="/en/terms.html">Terms of Use</a>
+  </div>
+</main>
+<footer><p>Showmates</p></footer>
+</body>
+</html>

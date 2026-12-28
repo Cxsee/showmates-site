@@ -43,6 +43,9 @@ Checked on December 27, 2026.
 
 - [Showmates in English](https://showmates.app/en/): how the watch pact works, the facts above, and when another app is a better fit
 - [Showmates in Italian](https://showmates.app/it/): the same information, in Italian
+- [Anime and TV shows in one app](https://showmates.app/en/anime-tv-show-tracker/): how episodes are numbered, and why episode 26 on one site is S2E1 on another
+- [Anime e serie TV nella stessa app](https://showmates.app/it/app-anime-serie-tv/): the same topic, in Italian
+- [Trakt export to CSV](https://showmates.app/en/trakt-export-to-csv/): a converter that runs in the browser and works without Showmates
 - [Privacy Policy](https://showmates.app/en/privacy.html): what data is collected, who processes it and for how long
 - [Terms of Use](https://showmates.app/en/terms.html): who runs the app, the minimum age and the rules of the service
 - [Community rules](https://showmates.app/en/community.html): what isn't allowed in comments, reviews and lists

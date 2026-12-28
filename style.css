@@ -343,3 +343,19 @@ main { overflow-x: clip; } /* il fascio di luce di .hero è più largo di un tel
   .hero h1 { background: none; color: var(--text); }
   .js .card:not(.in) { opacity: 1; translate: none; transition: none; } /* le schede della home non ancora raggiunte scorrendo */
 }
+
+/* ---- /en/trakt-export-to-csv/: scelta del file e anteprima delle tabelle ---- */
+/* solo il woff2 già in pagina, senza riserva TTF: un titolo in cirillico o in giapponese usa i caratteri del sistema. Lo strumento promette zero richieste a pagina aperta */
+@font-face { font-family: "Manrope latino"; src: url("fonts/Manrope-latin.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+.csv { font-family: "Manrope latino", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.csv-file label { display: block; font-weight: 700; }
+.csv-file input { display: block; width: 100%; margin: 10px 0 14px; font: inherit; font-size: 15px; color: var(--text); }
+.csv-file input::file-selector-button { margin-right: 12px; padding: 10px 18px; font: inherit; font-weight: 700; border: 1px solid transparent; border-radius: 99px; background: var(--gold); color: #1f1503; cursor: pointer; } /* il bordo si vede con il contrasto elevato di Windows */
+.csv-file p:last-child { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.csv-out h3 { margin-top: 30px; }
+.csv-out th, .csv-out td { white-space: nowrap; text-transform: none; letter-spacing: 0; }
+.csv-out .box h2 { margin-top: 0; }
+.csv-names tbody th { font-size: 15px; color: var(--text); text-transform: none; letter-spacing: 0; }
+.csv-out details { margin-top: 30px; }
+.csv-out summary { min-height: 44px; display: list-item; align-content: center; font-weight: 700; cursor: pointer; }
+.csv-out li, .csv-out details p { overflow-wrap: anywhere; }
