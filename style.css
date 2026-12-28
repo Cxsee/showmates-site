@@ -1,5 +1,6 @@
-@font-face { font-family: "Bebas"; src: url("fonts/BebasNeue-Regular.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "Manrope"; src: url("fonts/Manrope.ttf") format("truetype"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Bebas"; src: url("fonts/BebasNeue-Regular.woff2") format("woff2"), url("fonts/BebasNeue-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("fonts/Manrope-latin.woff2") format("woff2"), url("fonts/Manrope.ttf") format("truetype"); font-weight: 200 800; font-display: swap; unicode-range: U+0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-36F, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215; }
+@font-face { font-family: "Manrope"; src: url("fonts/Manrope.ttf") format("truetype"); font-weight: 200 800; font-display: swap; unicode-range: U+100-130, U+132-151, U+154-2C5, U+2C7-2D9, U+2DB, U+2DD, U+370-1FFF, U+2070-20AB, U+20AD-2121, U+2123-218F, U+2194-2211, U+2213-2214, U+2216-25CA, U+E001-E009, U+FB01-FB02; }
 /* look Cinema dell'app: sala buia e oro del biglietto; "matinée" (avorio e bronzo) col tema chiaro */
 :root {
   --accent: #8a6116;
@@ -334,3 +335,11 @@ main { overflow-x: clip; } /* il fascio di luce di .hero è più largo di un tel
 .corta .nota { margin-top: 20px; }
 /* pagina d'invito: con JavaScript le altre serie si vedono solo dentro il risultato (quiz.js mette aria-busy appena parte) */
 #gioco[aria-busy] ~ #altri { display: none; }
+
+/* ---- stampa e PDF: colori del tema chiaro su bianco anche dal tema scuro, titolo pieno, niente fascio di luce (sulla carta è un rettangolo che copre il testo) ---- */
+@media print {
+  :root { --accent: #8a6116; --bg: #fff; --surface: #fff; --text: #1d1a14; --muted: #6b6253; --line: #e6dcc6; }
+  .hero::before { display: none; }
+  .hero h1 { background: none; color: var(--text); }
+  .js .card:not(.in) { opacity: 1; translate: none; transition: none; } /* le schede della home non ancora raggiunte scorrendo */
+}

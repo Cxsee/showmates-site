@@ -9,6 +9,7 @@
 <title>Informativa sulla privacy · Showmates</title>
 <meta name="description" content="Come Showmates tratta i tuoi dati personali.">
 <link rel="stylesheet" href="../style.css">
+<link rel="icon" href="/img/favicon.png">
 <link rel="canonical" href="https://showmates.app/it/privacy.html">
 <link rel="alternate" hreflang="it" href="https://showmates.app/it/privacy.html">
 <link rel="alternate" hreflang="en" href="https://showmates.app/en/privacy.html">
@@ -18,12 +19,12 @@
 <!-- Cloudflare non deve offuscare le email: senza JavaScript diventavano "[email protected]" (audit finale, voce 392) -->
 <!--email_off-->
 <header class="top"><div class="bar">
-  <a class="brand" href="../index.html"><span class="logo"></span>Showmates</a>
+  <a class="brand" href="/it/"><span class="logo"></span>Showmates</a>
   <nav><a href="privacy.html" aria-current="page">Privacy</a><a href="terms.html">Termini</a><a href="community.html">Regole</a><a href="delete-account.html">Elimina account</a><a href="../en/privacy.html" lang="en">EN</a></nav>
 </div></header>
 <main>
 <h1>Informativa sulla privacy</h1>
-<p class="updated">In vigore dal 1° ottobre 2026 · aggiornata il 26 dicembre 2026 · versione 2026-10</p>
+<p class="updated">In vigore dal 1° ottobre 2026 · aggiornata il 28 dicembre 2026 · versione 2026-10</p>
 
 <div class="box">
 <p><strong>In breve.</strong> Raccogliamo solo quello che serve a far funzionare l'app: il tuo account, quello che guardi e quello che condividi con gli amici. Non vendiamo i tuoi dati, non mostriamo pubblicità e non facciamo profilazione pubblicitaria. Per i consigli personalizzati l'app costruisce un profilo dei tuoi gusti, che puoi spegnere quando vuoi (<a href="#consigli">dettagli</a>). Puoi esportare i tuoi dati o eliminare l'account in qualsiasi momento dall'app.</p>
@@ -40,7 +41,7 @@
   <li>Se accedi con Google (su Android): indirizzo email, nome e immagine del profilo Google.</li>
   <li>Se accedi con Apple (su iPhone): l'identificativo del tuo account Apple e l'indirizzo email che Apple ci passa, che può essere un indirizzo di inoltro se scegli di nascondere il tuo. Il nome non lo riceviamo.</li>
   <li>Nome utente, lingua dell'app, scelta tra profilo pubblico o privato, data e versione dei termini accettati.</li>
-  <li>La data di nascita, che ti chiediamo all'iscrizione solo per verificare che tu abbia almeno 16 anni: la controlliamo e non la conserviamo. Teniamo solo il fatto che l'età è stata verificata e quando.</li>
+  <li>La data di nascita, che ti chiediamo all'iscrizione e usiamo solo per verificare che tu abbia almeno 16 anni. Se ti iscrivi con l'email, una copia resta nel servizio di accesso (Supabase Auth) finché hai l'account. Se entri con Google o con Apple, la controlliamo e non la conserviamo. Teniamo anche il fatto che l'età è stata verificata e quando.</li>
 </ul>
 <h3>Profilo (facoltativo)</h3>
 <ul>
@@ -59,15 +60,15 @@
   <li>Quali funzioni usi e quando (per esempio: apri l'app, aggiungi una serie, finisci una sfida, condividi il Wrapped; e da quale campagna arrivi se installi l'app dal Play Store con un nostro link, per esempio "instagram" o "tiktok", o da quale quiz del sito e se ti aveva sfidato un amico, che Google Play passa all'app), legate al tuo account, per capire cosa migliorare, <strong>solo se le accendi</strong> da Profilo → Impostazioni → "Statistiche d'uso" (per chi si iscrive sono spente). Non le vedono gli altri utenti e non le cediamo a nessuno.</li>
 </ul>
 <h3>Importazione della cronologia (facoltativa)</h3>
-<p>Se importi la cronologia da Netflix (o da TV Time, Trakt, MyAnimeList, Letterboxd, IMDb), il file viene letto sul tuo telefono. Ai nostri server arrivano solo i titoli, per riconoscerli; quelli riconosciuti entrano nella tua cronologia.</p>
+<p>Se importi la cronologia da Netflix (o da TV Time, Trakt, MyAnimeList, Letterboxd, IMDb), il file viene letto sul tuo telefono. Ai nostri server arrivano i titoli, o i loro codici, per riconoscerli; quelli riconosciuti entrano nel tuo account con le date, i voti, le recensioni e le liste che l'app riesce a leggere dal file.</p>
 <p>Per usare l'app anche senza rete, il telefono tiene una copia della tua libreria, dei prossimi episodi, del calendario e delle statistiche. La copia si cancella quando esci dall'account.</p>
 <h3>Solo sul telefono</h3>
-<p>I servizi di streaming a cui sei abbonato (Netflix, Prime Video…) restano salvati solo sul telefono, non nel tuo account: li mandiamo ai nostri server solo quando calcoliamo i consigli, per preferire i titoli che puoi vedere. Non salviamo la lista dei servizi; nei consigli calcolati resta solo l'indicazione "Su Netflix" accanto ai titoli che puoi vedere. La lista si cancella quando esci dall'account o cambi telefono.</p>
+<p>I servizi di streaming a cui sei abbonato (Netflix, Prime Video…) restano salvati solo sul telefono, non nel tuo account: li mandiamo ai nostri server solo quando calcoliamo i consigli e quando apri Scopri, per mostrarti i titoli che puoi vedere. Per Scopri li chiediamo a TMDB senza dire chi sei. Nel tuo account non salviamo la lista; nei consigli calcolati resta solo l'indicazione "Su Netflix" accanto ai titoli che puoi vedere. La lista si cancella quando esci dall'account o cambi telefono.</p>
 <h3>Dati del dispositivo</h3>
 <ul>
-  <li>Un identificativo per le notifiche push (Firebase Cloud Messaging; su iPhone passa dal servizio di notifiche di Apple), se le permetti.</li>
+  <li>Un identificativo per le notifiche push (Firebase Cloud Messaging; su iPhone passa dal servizio di notifiche di Apple). Firebase lo crea quando apri l'app la prima volta; noi lo colleghiamo al tuo account solo se le notifiche sono permesse.</li>
   <li>Il fuso orario del telefono, per contare giorni, statistiche e sfida del giorno secondo la tua ora. Non è visibile agli altri utenti.</li>
-  <li>Solo su Android, rapporti sugli errori (Firebase Crashlytics) quando l'app si chiude per un errore o ne incontra uno che riesce a gestire: modello del telefono, versione di Android e dell'app, dettagli tecnici dell'errore e un identificativo dell'installazione. Non contengono il tuo nome né la tua email. Puoi disattivarli da Profilo → Impostazioni → "Invia rapporti sugli errori".</li>
+  <li>Rapporti sugli errori (Firebase Crashlytics) quando l'app si chiude per un errore e, su Android, anche quando ne incontra uno che riesce a gestire: modello del telefono, versione del sistema e dell'app, dettagli tecnici dell'errore e un identificativo dell'installazione. Quando apri l'app, o ci torni dopo un po', parte anche un breve segnale, pure se non ci sono errori e le statistiche d'uso sono spente: modello del telefono, versione del sistema e dell'app, ora e identificativo dell'installazione. Serve a capire quanto spesso l'app si chiude per un errore. Rapporti e segnale non contengono il tuo nome né la tua email. Su Android puoi disattivarli da Profilo → Impostazioni → "Invia rapporti sugli errori". Su iPhone oggi quell'interruttore non li ferma: smettono se elimini l'app dal telefono.</li>
   <li>Il paese per i servizi di streaming, ricavato dalle impostazioni del telefono.</li>
   <li>Registri tecnici dei server (per esempio indirizzo IP e ora delle richieste), conservati dai nostri fornitori per sicurezza.</li>
 </ul>
@@ -77,11 +78,11 @@
 <ul>
   <li>Nome utente e foto sono visibili agli altri utenti. La biografia la vedono tutti con il profilo pubblico; con il profilo privato, solo chi ti segue.</li>
   <li>Con il <strong>profilo pubblico</strong> chiunque usi l'app può vedere cosa guardi, le tue recensioni e le tue statistiche. Con il <strong>profilo privato</strong> le vedono solo le persone che approvi.</li>
-  <li><strong>I commenti li vede chiunque apra</strong> quel titolo o quell'episodio. Con il profilo pubblico compaiono con il tuo nome utente e la tua foto; con il profilo privato, chi non ti segue li vede senza nome né foto. Un commento cancellato non mostra più chi l'aveva scritto.</li>
+  <li><strong>I commenti a una serie intera o a un film li vede chiunque apra</strong> quel titolo; quelli a un episodio, solo chi l'ha segnato come visto; quelli a una stagione, solo chi ne ha visto tutti gli episodi già usciti. Con il profilo pubblico compaiono con il tuo nome utente e la tua foto; con il profilo privato, chi non ti segue li vede senza nome né foto. Un commento cancellato non mostra più chi l'aveva scritto.</li>
   <li>Le liste pubbliche le vedono tutti; con il profilo privato, solo chi ti segue. Le liste "Con il link" le vede solo chi ha il link.</li>
   <li>Chi fa un patto di visione o una sfida con te vede i progressi che servono al gioco. Nelle classifiche compaiono nome utente e punteggio.</li>
   <li>La tua Sala trofei (arredamento, trofei e media dei voti ricevuti) la vedono tutti con il profilo pubblico; con il profilo privato, solo gli amici (le persone che vi seguite a vicenda). Se è stata votata, può comparire nella classifica delle sale con nome utente e foto. Chi vota non viene mostrato.</li>
-  <li>Se hai i consigli personalizzati accesi, un titolo che hai amato può comparire nei consigli di chi ti segue con il tuo nome utente ("Piaciuta a…"). Lo vede solo chi ti segue.</li>
+  <li>Se hai i consigli personalizzati accesi, un titolo che hai amato può comparire nei consigli di chi ti segue con il tuo nome utente ("Tra i preferiti di…"). Lo vede solo chi ti segue.</li>
   <li>Quando chiedi di eliminare l'account, nei 14 giorni di attesa il profilo diventa privato (lo vedono solo le persone che ti seguono), non ricevi più notifiche e gli inviti in sospeso (sfide, patti, tornei) si annullano. Se annulli l'eliminazione, profilo e notifiche tornano come prima (gli inviti annullati no); altrimenti dopo 14 giorni profilo, commenti e liste spariscono.</li>
   <li>Puoi bloccare chiunque: le persone bloccate non vedono più il tuo profilo e non possono contattarti.</li>
 </ul>
@@ -92,8 +93,8 @@
 <tr><td>Creare e gestire l'account, far funzionare l'app e le sue funzioni sociali e di gioco</td><td>Esecuzione del contratto (i Termini d'uso)</td></tr>
 <tr><td>Email di servizio: codici di verifica e di recupero della password</td><td>Esecuzione del contratto</td></tr>
 <tr><td>Notifiche push</td><td>Il tuo consenso, dato con il permesso del telefono (Android o iPhone) e revocabile in qualsiasi momento</td></tr>
-<tr><td>Sicurezza, prevenzione degli abusi (compreso il controllo anti-bot all'iscrizione, se attivo), limiti d'uso, moderazione delle segnalazioni</td><td>Legittimo interesse a proteggere gli utenti e il servizio, obblighi di legge</td></tr>
-<tr><td>Rapporti sugli errori per correggere i bug</td><td>Legittimo interesse; sono accesi di default e puoi opporti disattivandoli da Profilo → Impostazioni → "Invia rapporti sugli errori"</td></tr>
+<tr><td>Sicurezza, prevenzione degli abusi (compreso il controllo anti-bot, se attivo), limiti d'uso, moderazione delle segnalazioni</td><td>Legittimo interesse a proteggere gli utenti e il servizio, obblighi di legge</td></tr>
+<tr><td>Rapporti sugli errori e segnale di apertura, per correggere i bug</td><td>Legittimo interesse; sono accesi di default. Su Android puoi opporti disattivandoli da Profilo → Impostazioni → "Invia rapporti sugli errori". Su iPhone puoi opporti scrivendo a <a href="mailto:support@showmates.app">support@<wbr>showmates.app</a>: rispondiamo entro 30 giorni. Da qui non possiamo spegnerli sul tuo telefono: per fermarli subito elimina l'app</td></tr>
 <tr><td>Consigli personalizzati (profilo dei gusti, vedi sotto)</td><td>Legittimo interesse a suggerirti cosa guardare; puoi opporti in qualsiasi momento da Profilo → Impostazioni → "Consigli personalizzati"</td></tr>
 <tr><td>Eventi d'uso delle funzioni, per capire cosa migliorare</td><td>Il tuo consenso: per chi si iscrive sono spenti e li accendi tu da Profilo → Impostazioni → "Statistiche d'uso". Puoi ritirarlo in qualsiasi momento dallo stesso interruttore (o scrivendo all'indirizzo della sezione 12): smettiamo di registrarli e cancelliamo quelli già raccolti. Chi si era iscritto prima del 17 ottobre 2026 mantiene la scelta che aveva</td></tr>
 </table></div>
@@ -116,7 +117,7 @@
 <div class="table-wrap"><table>
 <tr><th>Fornitore</th><th>Per cosa</th><th>Dove</th></tr>
 <tr><td>Supabase</td><td>Database, accesso, file (foto del profilo), funzioni del server</td><td>Unione Europea (Francoforte)</td></tr>
-<tr><td>Google Firebase</td><td>Notifiche push; rapporti sugli errori (solo su Android)</td><td>UE e USA</td></tr>
+<tr><td>Google Firebase</td><td>Notifiche push; rapporti sugli errori e segnale di apertura</td><td>UE e USA</td></tr>
 <tr><td>Google</td><td>Accesso con Google, se lo usi</td><td>UE e USA</td></tr>
 <tr><td>Apple</td><td>Accesso con Apple, se lo usi; consegna delle notifiche push su iPhone</td><td>USA</td></tr>
 <tr><td>Resend</td><td>Invio delle email con i codici</td><td>USA</td></tr>
@@ -124,7 +125,7 @@
 <tr><td>Groq</td><td>Intelligenza artificiale (senza dati personali)</td><td>USA</td></tr>
 <tr><td>The Movie Database (TMDB)</td><td>Dati e immagini di serie e film. Le immagini il telefono le scarica direttamente da TMDB, che vede quindi l'indirizzo IP</td><td>USA</td></tr>
 <tr><td>YouTube (Google)</td><td>Anteprime dei trailer: quando apri la scheda di un titolo che ha trailer, il telefono scarica le immagini di anteprima direttamente da YouTube, che vede quindi l'indirizzo IP. Il video si apre su YouTube solo se lo tocchi, e lì valgono le regole di Google</td><td>UE e USA</td></tr>
-<tr><td>Cloudflare</td><td>Dominio showmates.app, inoltro delle email inviate al supporto e controllo anti-bot all'iscrizione, se attivo (Turnstile: vede l'indirizzo IP e alcune informazioni tecniche del telefono, solo durante l'iscrizione)</td><td>UE e USA</td></tr>
+<tr><td>Cloudflare</td><td>Dominio showmates.app, inoltro delle email inviate al supporto e controllo anti-bot, se attivo, quando ti iscrivi, entri con la password, la recuperi o chiedi un codice (Turnstile: vede l'indirizzo IP e alcune informazioni tecniche del telefono, solo in quei momenti)</td><td>UE e USA</td></tr>
 <tr><td>GitHub</td><td>Pubblicazione di questo sito: vede quindi l'indirizzo IP di chi lo visita. Copia di sicurezza notturna del database (cifrata, conservata 30 giorni)</td><td>USA</td></tr>
 </table></div>
 <p>Quando i dati vanno fuori dall'Unione Europea, il trasferimento avviene sulla base della decisione di adeguatezza della Commissione europea (EU-US Data Privacy Framework) per i fornitori aderenti, oppure delle clausole contrattuali standard approvate dalla Commissione.</p>
@@ -151,7 +152,7 @@
 <p>Per tutto il resto scrivi a <a href="mailto:support@showmates.app">support@showmates.app</a>: rispondiamo entro 30 giorni. Hai anche il diritto di presentare reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it">garanteprivacy.it</a>).</p>
 
 <h2>9. Età minima</h2>
-<p>Showmates è pensata per persone dai 16 anni in su. Se ti iscrivi con l'email chiediamo la data di nascita all'iscrizione: se risulta un'età inferiore, l'account non viene creato. Se entri con Google o con Apple la chiediamo subito dopo l'accesso: se risulta un'età inferiore non puoi usare l'app, e l'account viene cancellato entro 7 giorni, come ogni account che non completa la registrazione (età e condizioni) entro 7 giorni. La data non viene conservata, in nessun caso. Se scopriamo che un account appartiene a una persona più giovane, lo eliminiamo.</p>
+<p>Showmates è pensata per persone dai 16 anni in su. Se ti iscrivi con l'email chiediamo la data di nascita all'iscrizione: se risulta un'età inferiore, l'account non viene creato. Se entri con Google o con Apple la chiediamo subito dopo l'accesso: se risulta un'età inferiore non puoi usare l'app, e l'account viene cancellato dopo 7 giorni, come ogni account che entro 7 giorni non conferma né l'età né le condizioni. Che cosa resta della data è scritto nella sezione 2. Se scopriamo che un account appartiene a una persona più giovane, lo eliminiamo.</p>
 
 <h2>10. Sicurezza</h2>
 <p>Le connessioni sono cifrate (HTTPS). Nel database ogni persona può leggere solo i dati che le spettano, e le password sono gestite dal servizio di accesso in forma cifrata. Nessun sistema è sicuro al 100%: se dovesse succedere una violazione che ti riguarda, ti avviseremo come prevede la legge.</p>

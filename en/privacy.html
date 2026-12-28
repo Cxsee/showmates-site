@@ -9,6 +9,7 @@
 <title>Privacy Policy · Showmates</title>
 <meta name="description" content="How Showmates handles your personal data.">
 <link rel="stylesheet" href="../style.css">
+<link rel="icon" href="/img/favicon.png">
 <link rel="canonical" href="https://showmates.app/en/privacy.html">
 <link rel="alternate" hreflang="it" href="https://showmates.app/it/privacy.html">
 <link rel="alternate" hreflang="en" href="https://showmates.app/en/privacy.html">
@@ -18,12 +19,12 @@
 <!-- Cloudflare non deve offuscare le email: senza JavaScript diventavano "[email protected]" (audit finale, voce 392) -->
 <!--email_off-->
 <header class="top"><div class="bar">
-  <a class="brand" href="../index.html"><span class="logo"></span>Showmates</a>
+  <a class="brand" href="/en/"><span class="logo"></span>Showmates</a>
   <nav><a href="privacy.html" aria-current="page">Privacy</a><a href="terms.html">Terms</a><a href="community.html">Rules</a><a href="delete-account.html">Delete account</a><a href="../it/privacy.html" lang="it">IT</a></nav>
 </div></header>
 <main>
 <h1>Privacy Policy</h1>
-<p class="updated">Effective 1 October 2026 · updated 26 December 2026 · version 2026-10</p>
+<p class="updated">Effective 1 October 2026 · updated 28 December 2026 · version 2026-10</p>
 
 <div class="box">
 <p><strong>In short.</strong> We only collect what the app needs to work: your account, what you watch and what you share with friends. We don't sell your data, we don't show ads and we don't build advertising profiles. For personalized recommendations the app builds a profile of your taste, which you can turn off at any time (<a href="#recommendations">details</a>). You can export your data or delete your account at any time from the app.</p>
@@ -40,7 +41,7 @@
   <li>If you sign in with Google (on Android): your Google email address, name and profile picture.</li>
   <li>If you sign in with Apple (on iPhone): your Apple account identifier and the email address Apple passes to us, which can be a relay address if you choose to hide yours. We don't receive your name.</li>
   <li>Username, app language, public or private profile choice, date and version of the accepted terms.</li>
-  <li>Your date of birth, which we ask for when you sign up only to check that you're at least 16: we check it and don't keep it. We only keep the fact that your age was verified, and when.</li>
+  <li>Your date of birth, which we ask for when you sign up and use only to check that you're at least 16. If you sign up with email, a copy stays in the sign-in service (Supabase Auth) for as long as you have an account. If you sign in with Google or Apple, we check it and don't keep it. We also keep the fact that your age was verified, and when.</li>
 </ul>
 <h3>Profile (optional)</h3>
 <ul>
@@ -59,15 +60,15 @@
   <li>Which features you use and when (for example: opening the app, adding a show, finishing a challenge, sharing your Wrapped; and which campaign you came from if you install the app from the Play Store through one of our links, for example "instagram" or "tiktok", or which quiz on this website and whether a friend had challenged you, which Google Play passes to the app), linked to your account, to understand what to improve, <strong>only if you turn them on</strong> in Profile → Settings → "Usage statistics" (they're off for new sign-ups). Other users don't see them and we don't hand them to anyone.</li>
 </ul>
 <h3>Importing your history (optional)</h3>
-<p>If you import your history from Netflix (or TV Time, Trakt, MyAnimeList, Letterboxd, IMDb), the file is read on your phone. Only the titles reach our servers, to recognize them; the recognized ones are added to your history.</p>
+<p>If you import your history from Netflix (or TV Time, Trakt, MyAnimeList, Letterboxd, IMDb), the file is read on your phone. The titles, or their codes, reach our servers so we can recognize them; the recognized ones are added to your account with the dates, ratings, reviews and lists the app can read from the file.</p>
 <p>So you can use the app offline, your phone keeps a copy of your library, upcoming episodes, calendar and stats. The copy is deleted when you sign out.</p>
 <h3>Only on your phone</h3>
-<p>The streaming services you subscribe to (Netflix, Prime Video…) are saved only on your phone, not in your account: we send them to our servers only while computing your recommendations, to prefer titles you can watch. We don't store the list; the computed recommendations only keep the "On Netflix" note next to titles you can watch. The list is cleared when you sign out or change phone.</p>
+<p>The streaming services you subscribe to (Netflix, Prime Video…) are saved only on your phone, not in your account: we send them to our servers only while computing your recommendations and when you open Discover, to show you titles you can watch. For Discover we ask TMDB without saying who you are. We don't store the list in your account; the computed recommendations only keep the "On Netflix" note next to titles you can watch. The list is cleared when you sign out or change phone.</p>
 <h3>Device data</h3>
 <ul>
-  <li>A push notification identifier (Firebase Cloud Messaging; on iPhone it goes through Apple's notification service), if you allow notifications.</li>
+  <li>A push notification identifier (Firebase Cloud Messaging; on iPhone it goes through Apple's notification service). Firebase creates it the first time you open the app; we link it to your account only if notifications are allowed.</li>
   <li>Your phone's time zone, to count days, stats and the daily challenge in your local time. It isn't visible to other users.</li>
-  <li>On Android only, crash reports (Firebase Crashlytics) when the app closes because of an error or runs into one it can handle: phone model, Android and app version, technical details of the error and an installation identifier. They don't contain your name or email. You can turn them off in Profile → Settings → "Send error reports".</li>
+  <li>Crash reports (Firebase Crashlytics) when the app closes because of an error and, on Android, also when it runs into one it can handle: phone model, system and app version, technical details of the error and an installation identifier. When you open the app, or come back to it after a while, it also sends a short signal, even if there are no errors and usage statistics are off: phone model, system and app version, time and installation identifier. It helps us see how often the app crashes. Neither the reports nor the signal contain your name or email. On Android you can turn them off in Profile → Settings → "Send error reports". On iPhone that switch doesn't stop them today: they stop if you delete the app from your phone.</li>
   <li>The country used for streaming services, taken from your phone's settings.</li>
   <li>Technical server logs (for example IP address and time of requests), kept by our providers for security.</li>
 </ul>
@@ -77,7 +78,7 @@
 <ul>
   <li>Your username and photo are visible to other users. Your bio is visible to everyone with a public profile; with a private profile, only to your followers.</li>
   <li>With a <strong>public profile</strong> anyone using the app can see what you watch, your reviews and your stats. With a <strong>private profile</strong> only the people you approve can.</li>
-  <li><strong>Comments are visible to everyone</strong> who opens that title or episode. With a public profile they show your username and photo; with a private profile, people who don't follow you see them without your name or photo. A deleted comment no longer shows who wrote it.</li>
+  <li><strong>Comments on a whole show or a movie are visible to everyone</strong> who opens that title; comments on an episode, only to people who have marked it as watched; comments on a season, only to people who have watched every episode of it released so far. With a public profile they show your username and photo; with a private profile, people who don't follow you see them without your name or photo. A deleted comment no longer shows who wrote it.</li>
   <li>Public lists are visible to everyone; with a private profile, only to your followers. "Link only" lists are visible only to people who have the link.</li>
   <li>People in a watch pact or a challenge with you see the progress the game needs. Leaderboards show username and score.</li>
   <li>Your Trophy room (furniture, trophies and average rating received) is visible to everyone with a public profile; with a private profile, only to your friends (people who follow you and whom you follow back). If it has been rated, it may appear in the room leaderboard with your username and photo. Who rated it isn't shown.</li>
@@ -92,8 +93,8 @@
 <tr><td>Creating and managing your account, running the app and its social and game features</td><td>Performance of the contract (the Terms of Use)</td></tr>
 <tr><td>Service emails: verification and password recovery codes</td><td>Performance of the contract</td></tr>
 <tr><td>Push notifications</td><td>Your consent, given through your phone's permission (Android or iPhone) and revocable at any time</td></tr>
-<tr><td>Security, abuse prevention (including the anti-bot check at sign-up, if active), usage limits, handling reports</td><td>Legitimate interest in protecting users and the service; legal obligations</td></tr>
-<tr><td>Crash reports to fix bugs</td><td>Legitimate interest; they're on by default and you can object by turning them off in Profile → Settings → "Send error reports"</td></tr>
+<tr><td>Security, abuse prevention (including the anti-bot check, if active), usage limits, handling reports</td><td>Legitimate interest in protecting users and the service; legal obligations</td></tr>
+<tr><td>Crash reports and app-open signal, to fix bugs</td><td>Legitimate interest; they're on by default. On Android you can object by turning them off in Profile → Settings → "Send error reports". On iPhone you can object by writing to <a href="mailto:support@showmates.app">support@<wbr>showmates.app</a>: we reply within 30 days. We can't turn them off on your phone from here: to stop them right away, delete the app</td></tr>
 <tr><td>Personalized recommendations (taste profile, see below)</td><td>Legitimate interest in suggesting what to watch; you can object at any time in Profile → Settings → "Personalized recommendations"</td></tr>
 <tr><td>Feature usage events, to understand what to improve</td><td>Your consent: they're off for new sign-ups and you turn them on yourself in Profile → Settings → "Usage statistics". You can withdraw it at any time with the same switch (or by writing to the address in section 12): we stop recording them and delete those already collected. People who signed up before 17 October 2026 keep the choice they had</td></tr>
 </table></div>
@@ -116,7 +117,7 @@
 <div class="table-wrap"><table>
 <tr><th>Provider</th><th>What for</th><th>Where</th></tr>
 <tr><td>Supabase</td><td>Database, sign-in, files (profile photos), server functions</td><td>European Union (Frankfurt)</td></tr>
-<tr><td>Google Firebase</td><td>Push notifications; crash reports (Android only)</td><td>EU and USA</td></tr>
+<tr><td>Google Firebase</td><td>Push notifications; crash reports and app-open signal</td><td>EU and USA</td></tr>
 <tr><td>Google</td><td>Sign in with Google, if you use it</td><td>EU and USA</td></tr>
 <tr><td>Apple</td><td>Sign in with Apple, if you use it; delivery of push notifications on iPhone</td><td>USA</td></tr>
 <tr><td>Resend</td><td>Sending the emails with codes</td><td>USA</td></tr>
@@ -124,7 +125,7 @@
 <tr><td>Groq</td><td>Artificial intelligence (no personal data)</td><td>USA</td></tr>
 <tr><td>The Movie Database (TMDB)</td><td>Show and movie data and images. Your phone downloads images directly from TMDB, which therefore sees your IP address</td><td>USA</td></tr>
 <tr><td>YouTube (Google)</td><td>Trailer previews: when you open a title that has trailers, your phone downloads the preview images directly from YouTube, which therefore sees your IP address. The video opens on YouTube only if you tap it, and Google's rules apply there</td><td>EU and USA</td></tr>
-<tr><td>Cloudflare</td><td>The showmates.app domain, forwarding of emails sent to support and the anti-bot check at sign-up, if active (Turnstile: it sees your IP address and some technical information about your phone, only while you sign up)</td><td>EU and USA</td></tr>
+<tr><td>Cloudflare</td><td>The showmates.app domain, forwarding of emails sent to support and the anti-bot check, if active, when you sign up, sign in with your password, recover it or ask for a code (Turnstile: it sees your IP address and some technical information about your phone, only at those moments)</td><td>EU and USA</td></tr>
 <tr><td>GitHub</td><td>Hosting of this website, which means it sees the IP address of anyone who visits it. Nightly backup copy of the database (encrypted, kept for 30 days)</td><td>USA</td></tr>
 </table></div>
 <p>When data leaves the European Union, the transfer relies on the European Commission's adequacy decision (EU-US Data Privacy Framework) for certified providers, or on the standard contractual clauses approved by the Commission.</p>
@@ -151,7 +152,7 @@
 <p>For anything else write to <a href="mailto:support@showmates.app">support@showmates.app</a>: we reply within 30 days. You also have the right to lodge a complaint with a data protection authority, in Italy the Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it">garanteprivacy.it</a>).</p>
 
 <h2>9. Minimum age</h2>
-<p>Showmates is meant for people aged 16 and over. If you sign up with email, we ask for your date of birth when you sign up: if it shows you're younger, the account isn't created. If you sign in with Google or Apple, we ask right after you sign in: if it shows you're younger, you can't use the app, and the account is deleted within 7 days, like any account that doesn't finish signing up (age and terms) within 7 days. The date is never kept, in any case. If we find out that an account belongs to someone younger, we delete it.</p>
+<p>Showmates is meant for people aged 16 and over. If you sign up with email, we ask for your date of birth when you sign up: if it shows you're younger, the account isn't created. If you sign in with Google or Apple, we ask right after you sign in: if it shows you're younger, you can't use the app, and the account is deleted after 7 days, like any account that confirms neither age nor terms within 7 days. What we keep of the date is explained in section 2. If we find out that an account belongs to someone younger, we delete it.</p>
 
 <h2>10. Security</h2>
 <p>Connections are encrypted (HTTPS). In the database each person can only read the data they're entitled to, and passwords are handled by the sign-in service in hashed form. No system is 100% secure: if a breach affecting you ever happens, we'll notify you as the law requires.</p>

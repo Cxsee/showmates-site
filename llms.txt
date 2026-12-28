@@ -1,0 +1,54 @@
+# Showmates
+
+> Showmates is a free Android and iPhone app for tracking TV shows, anime and movies with friends, without spoilers. In English and Italian, for ages 16 and up.
+
+This is not the event ticket app with the same name. This one is at showmates.app; on Google Play its package name is app.showmates.
+
+Checked on December 27, 2026.
+
+### Facts
+
+- Price: Free, no in-app purchases
+- Platforms: Android and iPhone (iOS)
+- Languages: English and Italian
+- Age: 16 and up
+- Category: Entertainment, on Google Play and the App Store
+- Account: required for tracking, one per person
+- Run by: One person, in Italy, named in the Terms of Use
+- Contact: support@showmates.app
+
+### What it does
+
+- Tracks episodes of TV shows and anime, plus movies. Anime gets its own section, apart from TV shows.
+- Watch pact: a deal between two people about one show or movie. On a show, both see which episode the other is on, and every episode has a page just for the two of them, closed until both have seen it. A movie has one page that works the same way.
+- Episode comments: only people who have marked an episode as watched can read its comments.
+- Spoiler shield: on from the start. It covers titles, plots, reactions and reviews past the point you've reached.
+- Challenges: you challenge a friend to quizzes and other games on the shows and movies you have in common. For shows, the questions stop at the point you've both reached. It isn't live: you have 24 hours to play each round.
+- Files it can load include: Netflix viewing history (episodes only, not movies), Letterboxd and IMDb (movies).
+
+### What it doesn't do
+
+- It doesn't play or stream video.
+- It doesn't log what you watch automatically. You mark episodes yourself or load a file.
+- It doesn't track manga.
+- It doesn't run in a web browser.
+- It can't guarantee to catch every spoiler. Comments on a whole show or on a movie are open to everyone, and the daily challenge can give away season 1 of a show, with a warning if you haven't finished it.
+
+### Data
+
+- Account data is stored in the European Union. Some providers named in the Privacy Policy process data in the United States.
+- You can export your data or delete your account from the app's settings. The data is not sold.
+
+## Pages
+
+- [Showmates in English](https://showmates.app/en/): how the watch pact works, the facts above, and when another app is a better fit
+- [Showmates in Italian](https://showmates.app/it/): the same information, in Italian
+- [Privacy Policy](https://showmates.app/en/privacy.html): what data is collected, who processes it and for how long
+- [Terms of Use](https://showmates.app/en/terms.html): who runs the app, the minimum age and the rules of the service
+- [Community rules](https://showmates.app/en/community.html): what isn't allowed in comments, reviews and lists
+- [Delete account](https://showmates.app/en/delete-account.html): how to delete an account, with or without the app
+
+## Stores
+
+- [Showmates on Google Play](https://play.google.com/store/apps/details?id=app.showmates): the Android app
+- [Showmates on the App Store](https://apps.apple.com/app/id6845506923): the iPhone app

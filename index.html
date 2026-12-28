@@ -34,6 +34,12 @@
 <meta name="theme-color" content="#09090c">
 <!-- subito, prima del primo disegno: con .js-off il modulo dell'email è nascosto (MEGA-47-4) -->
 <script>document.documentElement.classList.replace('js-off', 'js');</script>
+<!-- nome del sito e marchio per i motori: esiste un'altra app con lo stesso nome. Blocco di dati, la CSP non lo riguarda -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://showmates.app/#website","name":"Showmates","alternateName":"showmates.app","url":"https://showmates.app/","inLanguage":["it","en"],"publisher":{"@id":"https://showmates.app/#org"}},
+{"@type":"Organization","@id":"https://showmates.app/#org","name":"Showmates","url":"https://showmates.app/","logo":"https://showmates.app/img/apple-touch-icon.png","email":"support@showmates.app","sameAs":["https://www.youtube.com/@showmatesapp","https://www.tiktok.com/@showmatesapp"]}]}
+</script>
 </head>
 <body>
 <!-- Cloudflare non deve offuscare le email: senza JavaScript diventavano "[email protected]" (audit finale, voce 392) -->
