@@ -24,7 +24,7 @@
 </div></header>
 <main>
 <h1>Privacy Policy</h1>
-<p class="updated">Effective 1 October 2026 · updated 28 December 2026 · version 2026-10</p>
+<p class="updated">Effective 1 October 2026 · updated 29 December 2026 · version 2026-10</p>
 
 <div class="box">
 <p><strong>In short.</strong> We only collect what the app needs to work: your account, what you watch and what you share with friends. We don't sell your data, we don't show ads and we don't build advertising profiles. For personalized recommendations the app builds a profile of your taste, which you can turn off at any time (<a href="#recommendations">details</a>). You can export your data or delete your account at any time from the app.</p>
@@ -39,8 +39,8 @@
 <ul>
   <li>Email address and password. The password is handled by the sign-in service (Supabase Auth) and stored only in hashed form: we never see it.</li>
   <li>If you sign in with Google (on Android): your Google email address, name and profile picture.</li>
-  <li>If you sign in with Apple (on iPhone): your Apple account identifier and the email address Apple passes to us, which can be a relay address if you choose to hide yours. We don't receive your name.</li>
-  <li>Username, app language, public or private profile choice, date and version of the accepted terms.</li>
+  <li>If you sign in with Apple (on iPhone): your Apple account identifier and the email address Apple passes to us, which can be a relay address if you choose to hide yours. Apple may also pass your name to the app, but the app doesn't use it or send it to us.</li>
+  <li>Username, app language, public or private profile choice, date and version of the accepted terms. If you sign in with Google, your first username is made from your Google profile name: you can change it in your Profile.</li>
   <li>Your date of birth, which we ask for when you sign up and use only to check that you're at least 16. If you sign up with email, a copy stays in the sign-in service (Supabase Auth) for as long as you have an account. If you sign in with Google or Apple, we check it and don't keep it. We also keep the fact that your age was verified, and when.</li>
 </ul>
 <h3>Profile (optional)</h3>
@@ -64,15 +64,17 @@
 <p>So you can use the app offline, your phone keeps a copy of your library, upcoming episodes, calendar and stats. The copy is deleted when you sign out.</p>
 <h3>Only on your phone</h3>
 <p>The streaming services you subscribe to (Netflix, Prime Video…) are saved only on your phone, not in your account: we send them to our servers only while computing your recommendations and when you open Discover, to show you titles you can watch. For Discover we ask TMDB without saying who you are. We don't store the list in your account; the computed recommendations only keep the "On Netflix" note next to titles you can watch. The list is cleared when you sign out or change phone.</p>
+<p>On Android, the first time it opens, the app asks Google Play which link you installed it from and keeps the answer on your phone. It sends it to our servers only if "Usage statistics" are on, or you turn them on within 30 days; after that it no longer sends it.</p>
 <h3>Device data</h3>
 <ul>
   <li>A push notification identifier (Firebase Cloud Messaging; on iPhone it goes through Apple's notification service). Firebase creates it the first time you open the app; we link it to your account only if notifications are allowed.</li>
+  <li>When you open the app, even with usage statistics off: we get this from the sign-in service, which renews your session. We use it to count how many people come back and, if notifications are allowed, to send you at most two reminders from our servers when you stop opening it: after at least 3 days and after at least 7. Separately, there are the ones already scheduled on your phone and, if you had played the daily challenge, Monday's leaderboard notification. The two reminders don't arrive if you turn off both "Release reminders" and "Daily challenge reminder" (Profile → Settings → Notifications).</li>
   <li>Your phone's time zone, to count days, stats and the daily challenge in your local time. It isn't visible to other users.</li>
   <li>Crash reports (Firebase Crashlytics) when the app closes because of an error and, on Android, also when it runs into one it can handle: phone model, system and app version, technical details of the error and an installation identifier. When you open the app, or come back to it after a while, it also sends a short signal, even if there are no errors and usage statistics are off: phone model, system and app version, time and installation identifier. It helps us see how often the app crashes. Neither the reports nor the signal contain your name or email. On Android you can turn them off in Profile → Settings → "Send error reports". On iPhone that switch doesn't stop them today: they stop if you delete the app from your phone.</li>
   <li>The country used for streaming services, taken from your phone's settings.</li>
   <li>Technical server logs (for example IP address and time of requests), kept by our providers for security.</li>
 </ul>
-<p>We don't collect your location, contacts, microphone or any other phone data. Profile photos are uploaded without metadata (no location or phone model).</p>
+<p>We don't collect your location, contacts or microphone audio. Profile photos are uploaded without metadata (no location or phone model).</p>
 
 <h2>3. What other users can see</h2>
 <ul>
@@ -88,7 +90,7 @@
 </ul>
 
 <h2>4. Why we use it and on what legal basis</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Purposes and legal bases"><table>
 <tr><th>Purpose</th><th>Legal basis</th></tr>
 <tr><td>Creating and managing your account, running the app and its social and game features</td><td>Performance of the contract (the Terms of Use)</td></tr>
 <tr><td>Service emails: verification and password recovery codes</td><td>Performance of the contract</td></tr>
@@ -114,7 +116,7 @@
 
 <h2>6. Who processes data for us</h2>
 <p>We use these providers, who process data on our behalf and only for the purposes above:</p>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Providers that process data"><table>
 <tr><th>Provider</th><th>What for</th><th>Where</th></tr>
 <tr><td>Supabase</td><td>Database, sign-in, files (profile photos), server functions</td><td>European Union (Frankfurt)</td></tr>
 <tr><td>Google Firebase</td><td>Push notifications; crash reports and app-open signal</td><td>EU and USA</td></tr>
@@ -133,7 +135,8 @@
 
 <h2>7. How long we keep it</h2>
 <ul>
-  <li>As long as you have an account. When you ask to delete it, your profile photo goes away right now (if it is under a report still being reviewed it stays, not shown in the app, at most until the account is deleted) and after 14 days (time to change your mind) we delete the account and all related data.</li>
+  <li>As long as you have an account. When you ask to delete it, your profile photo goes away right now (if it is under a report still being reviewed it stays, not shown in the app, at most until the account is deleted) and after 14 days (time to change your mind) we delete the account and all related data. If you choose "Delete now", we delete them without the 14-day wait.</li>
+  <li>An account that was never completed (email not confirmed, or neither age nor terms confirmed) is deleted automatically the night after 7 days have passed since it was created.</li>
   <li>Data about which features you use is kept for 130 days (about 4 months).</li>
   <li>Support messages are kept as long as you have an account.</li>
   <li>Every night we make an encrypted backup copy of the database, kept for 30 days: after your account is deleted your data may remain in these copies for up to 30 days, then it's gone. We use them only to restore the service after a failure.</li>
@@ -152,7 +155,7 @@
 <p>For anything else write to <a href="mailto:support@showmates.app">support@showmates.app</a>: we reply within 30 days. You also have the right to lodge a complaint with a data protection authority, in Italy the Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it">garanteprivacy.it</a>).</p>
 
 <h2>9. Minimum age</h2>
-<p>Showmates is meant for people aged 16 and over. If you sign up with email, we ask for your date of birth when you sign up: if it shows you're younger, the account isn't created. If you sign in with Google or Apple, we ask right after you sign in: if it shows you're younger, you can't use the app, and the account is deleted after 7 days, like any account that confirms neither age nor terms within 7 days. What we keep of the date is explained in section 2. If we find out that an account belongs to someone younger, we delete it.</p>
+<p>Showmates is meant for people aged 16 and over. If you sign up with email, we ask for your date of birth when you sign up: if it shows you're younger, the account isn't created. If you sign in with Google or Apple, we ask right after you sign in: if it shows you're younger, you can't use the app. An account that has never confirmed age or accepted the terms is deleted within 8 days of being created. What we keep of the date is explained in section 2. If we find out that an account belongs to someone younger, we delete it.</p>
 
 <h2>10. Security</h2>
 <p>Connections are encrypted (HTTPS). In the database each person can only read the data they're entitled to, and passwords are handled by the sign-in service in hashed form. No system is 100% secure: if a breach affecting you ever happens, we'll notify you as the law requires.</p>

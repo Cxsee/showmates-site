@@ -99,8 +99,8 @@
       box.append(a);
     }
     box.className = 'az';
-    // il referrer arriva all'app (core/analytics.dart): mai il codice d'invito né la partita
-    if (!ios) add(t.play, 'https://play.google.com/store/apps/details?id=app.showmates&referrer=' + encodeURIComponent('utm_source=quiz&utm_medium=site&utm_campaign=' + o.slug + '&utm_content=' + (o.invited ? 'amico' : 'primo')), 'quiz_play_click');
+    // il referrer arriva all'app (core/analytics.dart) e lì resta legato all'account: mai la serie, il codice d'invito o la partita
+    if (!ios) add(t.play, 'https://play.google.com/store/apps/details?id=app.showmates&referrer=' + encodeURIComponent('utm_source=quiz&utm_medium=site&utm_content=' + (o.invited ? 'amico' : 'primo')), 'quiz_play_click');
     if (!android) add(t.ios, 'https://apps.apple.com/app/id6845506923', 'quiz_appstore_click');
     age.className = 'updated'; age.textContent = t.age;
     box.append(age);

@@ -24,7 +24,7 @@
 </div></header>
 <main>
 <h1>Informativa sulla privacy</h1>
-<p class="updated">In vigore dal 1° ottobre 2026 · aggiornata il 28 dicembre 2026 · versione 2026-10</p>
+<p class="updated">In vigore dal 1° ottobre 2026 · aggiornata il 29 dicembre 2026 · versione 2026-10</p>
 
 <div class="box">
 <p><strong>In breve.</strong> Raccogliamo solo quello che serve a far funzionare l'app: il tuo account, quello che guardi e quello che condividi con gli amici. Non vendiamo i tuoi dati, non mostriamo pubblicità e non facciamo profilazione pubblicitaria. Per i consigli personalizzati l'app costruisce un profilo dei tuoi gusti, che puoi spegnere quando vuoi (<a href="#consigli">dettagli</a>). Puoi esportare i tuoi dati o eliminare l'account in qualsiasi momento dall'app.</p>
@@ -39,8 +39,8 @@
 <ul>
   <li>Indirizzo email e password. La password è gestita dal servizio di accesso (Supabase Auth) e salvata solo in forma cifrata: noi non la vediamo.</li>
   <li>Se accedi con Google (su Android): indirizzo email, nome e immagine del profilo Google.</li>
-  <li>Se accedi con Apple (su iPhone): l'identificativo del tuo account Apple e l'indirizzo email che Apple ci passa, che può essere un indirizzo di inoltro se scegli di nascondere il tuo. Il nome non lo riceviamo.</li>
-  <li>Nome utente, lingua dell'app, scelta tra profilo pubblico o privato, data e versione dei termini accettati.</li>
+  <li>Se accedi con Apple (su iPhone): l'identificativo del tuo account Apple e l'indirizzo email che Apple ci passa, che può essere un indirizzo di inoltro se scegli di nascondere il tuo. Apple può passare all'app anche il tuo nome, ma l'app non lo usa e non ce lo manda.</li>
+  <li>Nome utente, lingua dell'app, scelta tra profilo pubblico o privato, data e versione dei termini accettati. Se entri con Google, il nome utente iniziale nasce dal nome del tuo profilo Google: puoi cambiarlo dal Profilo.</li>
   <li>La data di nascita, che ti chiediamo all'iscrizione e usiamo solo per verificare che tu abbia almeno 16 anni. Se ti iscrivi con l'email, una copia resta nel servizio di accesso (Supabase Auth) finché hai l'account. Se entri con Google o con Apple, la controlliamo e non la conserviamo. Teniamo anche il fatto che l'età è stata verificata e quando.</li>
 </ul>
 <h3>Profilo (facoltativo)</h3>
@@ -64,15 +64,17 @@
 <p>Per usare l'app anche senza rete, il telefono tiene una copia della tua libreria, dei prossimi episodi, del calendario e delle statistiche. La copia si cancella quando esci dall'account.</p>
 <h3>Solo sul telefono</h3>
 <p>I servizi di streaming a cui sei abbonato (Netflix, Prime Video…) restano salvati solo sul telefono, non nel tuo account: li mandiamo ai nostri server solo quando calcoliamo i consigli e quando apri Scopri, per mostrarti i titoli che puoi vedere. Per Scopri li chiediamo a TMDB senza dire chi sei. Nel tuo account non salviamo la lista; nei consigli calcolati resta solo l'indicazione "Su Netflix" accanto ai titoli che puoi vedere. La lista si cancella quando esci dall'account o cambi telefono.</p>
+<p>Su Android, al primo avvio l'app chiede a Google Play da quale link l'hai installata e tiene la risposta sul telefono. La manda ai nostri server solo se le "Statistiche d'uso" sono accese, o se le accendi entro 30 giorni; dopo non la manda più.</p>
 <h3>Dati del dispositivo</h3>
 <ul>
   <li>Un identificativo per le notifiche push (Firebase Cloud Messaging; su iPhone passa dal servizio di notifiche di Apple). Firebase lo crea quando apri l'app la prima volta; noi lo colleghiamo al tuo account solo se le notifiche sono permesse.</li>
+  <li>Quando apri l'app, anche con le statistiche d'uso spente: lo ricaviamo dal servizio di accesso, che rinnova la tua sessione. Lo usiamo per contare quante persone tornano e, se le notifiche sono permesse, per mandarti dal server al massimo due promemoria quando smetti di aprirla: dopo almeno 3 giorni e dopo almeno 7. A parte ci sono quelli già programmati sul telefono e, se avevi giocato la sfida del giorno, la notifica del lunedì con la classifica. I due promemoria non arrivano se spegni sia "Promemoria delle uscite" sia "Promemoria della sfida del giorno" (Profilo → Impostazioni → Notifiche).</li>
   <li>Il fuso orario del telefono, per contare giorni, statistiche e sfida del giorno secondo la tua ora. Non è visibile agli altri utenti.</li>
   <li>Rapporti sugli errori (Firebase Crashlytics) quando l'app si chiude per un errore e, su Android, anche quando ne incontra uno che riesce a gestire: modello del telefono, versione del sistema e dell'app, dettagli tecnici dell'errore e un identificativo dell'installazione. Quando apri l'app, o ci torni dopo un po', parte anche un breve segnale, pure se non ci sono errori e le statistiche d'uso sono spente: modello del telefono, versione del sistema e dell'app, ora e identificativo dell'installazione. Serve a capire quanto spesso l'app si chiude per un errore. Rapporti e segnale non contengono il tuo nome né la tua email. Su Android puoi disattivarli da Profilo → Impostazioni → "Invia rapporti sugli errori". Su iPhone oggi quell'interruttore non li ferma: smettono se elimini l'app dal telefono.</li>
   <li>Il paese per i servizi di streaming, ricavato dalle impostazioni del telefono.</li>
   <li>Registri tecnici dei server (per esempio indirizzo IP e ora delle richieste), conservati dai nostri fornitori per sicurezza.</li>
 </ul>
-<p>Non raccogliamo la tua posizione, i contatti, il microfono né altri dati del telefono. Le foto del profilo vengono caricate senza metadati (niente posizione né modello del telefono).</p>
+<p>Non raccogliamo la tua posizione, i contatti né l'audio del microfono. Le foto del profilo vengono caricate senza metadati (niente posizione né modello del telefono).</p>
 
 <h2>3. Cosa vedono gli altri utenti</h2>
 <ul>
@@ -88,7 +90,7 @@
 </ul>
 
 <h2>4. Perché li usiamo e su quale base</h2>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Finalità e base giuridica"><table>
 <tr><th>Finalità</th><th>Base giuridica</th></tr>
 <tr><td>Creare e gestire l'account, far funzionare l'app e le sue funzioni sociali e di gioco</td><td>Esecuzione del contratto (i Termini d'uso)</td></tr>
 <tr><td>Email di servizio: codici di verifica e di recupero della password</td><td>Esecuzione del contratto</td></tr>
@@ -114,7 +116,7 @@
 
 <h2>6. A chi affidiamo i dati</h2>
 <p>Usiamo questi fornitori, che trattano i dati per nostro conto e solo per le finalità indicate:</p>
-<div class="table-wrap"><table>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Fornitori che trattano i dati"><table>
 <tr><th>Fornitore</th><th>Per cosa</th><th>Dove</th></tr>
 <tr><td>Supabase</td><td>Database, accesso, file (foto del profilo), funzioni del server</td><td>Unione Europea (Francoforte)</td></tr>
 <tr><td>Google Firebase</td><td>Notifiche push; rapporti sugli errori e segnale di apertura</td><td>UE e USA</td></tr>
@@ -133,7 +135,8 @@
 
 <h2>7. Per quanto tempo li conserviamo</h2>
 <ul>
-  <li>Finché hai un account. Quando chiedi di eliminarlo, la foto del profilo sparisce subito (se è sotto una segnalazione ancora in esame resta, non visibile nell'app, al massimo fino alla cancellazione dell'account) e dopo 14 giorni (il tempo per cambiare idea) cancelliamo l'account e tutti i dati collegati.</li>
+  <li>Finché hai un account. Quando chiedi di eliminarlo, la foto del profilo sparisce subito (se è sotto una segnalazione ancora in esame resta, non visibile nell'app, al massimo fino alla cancellazione dell'account) e dopo 14 giorni (il tempo per cambiare idea) cancelliamo l'account e tutti i dati collegati. Se scegli "Elimina subito", li cancelliamo senza aspettare i 14 giorni.</li>
+  <li>Un account mai completato (email non confermata, oppure né età né condizioni confermate) viene cancellato in automatico la notte dopo che sono passati 7 giorni dalla creazione.</li>
   <li>I dati su quali funzioni usi durano 130 giorni (circa 4 mesi).</li>
   <li>I messaggi all'assistenza restano finché hai l'account.</li>
   <li>Ogni notte facciamo una copia di sicurezza cifrata del database, conservata 30 giorni: dopo la cancellazione dell'account i tuoi dati possono restare in queste copie fino a 30 giorni, poi spariscono. Le usiamo solo per ripristinare il servizio dopo un guasto.</li>
@@ -152,7 +155,7 @@
 <p>Per tutto il resto scrivi a <a href="mailto:support@showmates.app">support@showmates.app</a>: rispondiamo entro 30 giorni. Hai anche il diritto di presentare reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it">garanteprivacy.it</a>).</p>
 
 <h2>9. Età minima</h2>
-<p>Showmates è pensata per persone dai 16 anni in su. Se ti iscrivi con l'email chiediamo la data di nascita all'iscrizione: se risulta un'età inferiore, l'account non viene creato. Se entri con Google o con Apple la chiediamo subito dopo l'accesso: se risulta un'età inferiore non puoi usare l'app, e l'account viene cancellato dopo 7 giorni, come ogni account che entro 7 giorni non conferma né l'età né le condizioni. Che cosa resta della data è scritto nella sezione 2. Se scopriamo che un account appartiene a una persona più giovane, lo eliminiamo.</p>
+<p>Showmates è pensata per persone dai 16 anni in su. Se ti iscrivi con l'email chiediamo la data di nascita all'iscrizione: se risulta un'età inferiore, l'account non viene creato. Se entri con Google o con Apple la chiediamo subito dopo l'accesso: se risulta un'età inferiore non puoi usare l'app. Un account che non ha mai confermato l'età né accettato le condizioni viene cancellato entro 8 giorni da quando è stato creato. Che cosa resta della data è scritto nella sezione 2. Se scopriamo che un account appartiene a una persona più giovane, lo eliminiamo.</p>
 
 <h2>10. Sicurezza</h2>
 <p>Le connessioni sono cifrate (HTTPS). Nel database ogni persona può leggere solo i dati che le spettano, e le password sono gestite dal servizio di accesso in forma cifrata. Nessun sistema è sicuro al 100%: se dovesse succedere una violazione che ti riguarda, ti avviseremo come prevede la legge.</p>
