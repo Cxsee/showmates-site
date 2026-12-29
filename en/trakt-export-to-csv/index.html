@@ -56,8 +56,8 @@
       <li><h3>Start the export</h3><p>Look for Export and press “Export now”. Keep that page open until the download starts. With years of history it can take a while.</p></li>
       <li><h3>Bring the ZIP here</h3><p>It’s called trakt-export, followed by your username. There’s no need to open it first.</p></li>
     </ol>
-    <p>Trakt has two help pages about this: <a href="https://support.trakt.tv/articles/9354580">one mentions JSON</a>, <a href="https://support.trakt.tv/articles/9000123">the other JSON or CSV</a>. If your settings page offers a CSV and it has what you need, take that one. This tool is for the ZIP of JSON files.</p>
-    <p class="updated">Steps checked on December 27, 2026, against Trakt’s help pages and its public code.</p>
+    <p>Trakt exports JSON files, not CSV. People asked for the CSV back, but <a href="https://roadmap.trakt.tv/p/csv-exports-going-away">that request is marked “Not Planned”</a>, and on November 10, 2026 Trakt’s team replied that other tools can convert the JSON. One help page still says <a href="https://support.trakt.tv/articles/9000123">JSON or CSV</a>. If your settings page does offer a CSV and it has what you need, take that one.</p>
+    <p class="updated">Steps checked on December 28, 2026, against Trakt’s help pages and its public code.</p>
 
     <h2>What’s in each CSV</h2>
     <p>You get up to four files, because episodes and movies don’t have the same columns. Each one opens as its own sheet.</p>
@@ -89,6 +89,16 @@
       <div><h3>There’s an apostrophe before a title</h3><p>We add it to the few that start with =, +, - or @, such as @midnight. Without it, a spreadsheet would take them for formulas.</p></div>
     </div>
 
+    <h2>Where you can take the ZIP next</h2>
+    <p>Keep a copy of the ZIP before you delete anything on Trakt. If you delete your watch history there, <a href="https://support.trakt.tv/articles/9354580">you have 7 days to ask support for it back</a>.</p>
+    <p>These three apps say they read the ZIP, with both shows and movies. We haven’t tried them. Others may take it too: we list only what we found on the apps’ own sites on December 28, 2026. Bingers and Refract are also in our table of <a href="/en/tv-time-alternative/">TV Time alternatives</a>, which compares price, episode comments and devices.</p>
+    <div class="faq">
+      <div><h3>Bingers</h3><p>Free, with optional paid plans, on iPhone, Android and the web. <a href="https://bingers.app/import">Bingers’ import page</a> lists shows, movies, watch dates, ratings and lists.</p></div>
+      <div><h3>Refract</h3><p>Free, with optional paid plans, on the web, iPhone and Android. <a href="https://getrefract.app/guides/import-trakt">Refract’s import guide</a> covers history with dates, ratings, watchlist, lists, favorites, collection, comments and private notes. It calls the file trakt-backup, not trakt-export, so look at the preview before you start.</p></div>
+      <div><h3>Ryot</h3><p>Free if you run it on your own server. The hosted version is paid. <a href="https://docs.ryot.io/importing/trakt">Ryot’s import guide</a> covers history, ratings, watchlist, lists and comments, and says to upload the ZIP without opening it.</p></div>
+    </div>
+    <p>Showmates isn’t on this list. The app has a Trakt entry in its import screen, but we don’t recommend it today: titles you stopped halfway can come in as watched, your watchlist can be left out, and an episode you’ve watched more than once keeps a single date.</p>
+
     <h2>Limits, and how we tested it</h2>
     <p>We built the test exports ourselves, with the file names and fields from Trakt’s public code. The largest has 100,000 plays. We haven’t tried it on a real person’s export yet, so check the totals against your Trakt profile before you delete anything there.</p>
     <p>The ZIP can be up to 200 MB. If it has a password, unzip it yourself and choose the JSON files. Do the same on a browser older than Chrome 103, Firefox 113 or Safari 16.4, which can’t open ZIP files on a page.</p>
@@ -96,10 +106,10 @@
 
     <h2>Who made this</h2>
     <p>We make <a href="/en/">Showmates</a>, a free Android and iPhone app for tracking TV shows, anime and movies with friends, without spoilers. You don’t need it to use this page. It’s on <a href="https://play.google.com/store/apps/details?id=app.showmates&amp;referrer=utm_source%3Dsite%26utm_medium%3Dsite%26utm_campaign%3Dtrakt">Google Play</a> and the <a href="https://apps.apple.com/app/id6845506923">App Store</a>.</p>
-    <p class="nota">Updated December 28, 2026. Written by Showmates. Not affiliated with Trakt.</p>
+    <p class="nota">Updated December 29, 2026. Written by Showmates. Not affiliated with Trakt.</p>
   </div>
   <div class="links">
-    <a href="/en/">About Showmates</a>
+    <a href="/en/">TV show tracker with friends</a>
     <a href="/en/privacy.html">Privacy Policy</a>
     <a href="/en/terms.html">Terms of Use</a>
   </div>

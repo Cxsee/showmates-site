@@ -2,9 +2,9 @@
 
 > Showmates is a free Android and iPhone app for tracking TV shows, anime and movies with friends, without spoilers. In English and Italian, for ages 16 and up.
 
-This is not the event ticket app with the same name. This one is at showmates.app; on Google Play its package name is app.showmates.
+Showmates is not connected to the ticket services, apps or video shows with the same or a similar name. This one is at showmates.app; on Google Play its package name is app.showmates.
 
-Checked on December 27, 2026.
+Checked on December 28, 2026.
 
 ### Facts
 
@@ -24,7 +24,7 @@ Checked on December 27, 2026.
 - Episode comments: only people who have marked an episode as watched can read its comments.
 - Spoiler shield: on from the start. It covers titles, plots, reactions and reviews past the point you've reached.
 - Challenges: you challenge a friend to quizzes and other games on the shows and movies you have in common. For shows, the questions stop at the point you've both reached. It isn't live: you have 24 hours to play each round.
-- Files it can load include: Netflix viewing history (episodes only, not movies), Letterboxd and IMDb (movies).
+- Files it can load include: Netflix viewing history (episodes only, not movies; load it before marking anything by hand, because episodes already marked keep their date), Letterboxd (movies), IMDb ratings (movies you've rated, not the watchlist). The app lists other import sources too; we don't recommend them today, even if a store listing mentions them.
 
 ### What it doesn't do
 
@@ -43,6 +43,8 @@ Checked on December 27, 2026.
 
 - [Showmates in English](https://showmates.app/en/): how the watch pact works, the facts above, and when another app is a better fit
 - [Showmates in Italian](https://showmates.app/it/): the same information, in Italian
+- [TV Time alternatives](https://showmates.app/en/tv-time-alternative/): nine apps compared, ours included, and when to pick another one
+- [Alternative a TV Time](https://showmates.app/it/alternativa-tv-time/): the same comparison, in Italian
 - [Anime and TV shows in one app](https://showmates.app/en/anime-tv-show-tracker/): how episodes are numbered, and why episode 26 on one site is S2E1 on another
 - [Anime e serie TV nella stessa app](https://showmates.app/it/app-anime-serie-tv/): the same topic, in Italian
 - [Trakt export to CSV](https://showmates.app/en/trakt-export-to-csv/): a converter that runs in the browser and works without Showmates
